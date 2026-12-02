@@ -18,6 +18,8 @@ computer.
 
 **Current version: 1.0** (2026-12-02).
 
+**Video** on YouTube: [INTRODUCING ZX/FM for FM-1](https://youtu.be/uRYS1nhyIKs).
+
 **Status:** ZX/FM runs on the FM-1: the 16K, 48K, 128K, +2, +2A / +3 and Pentagon 128 at their own speed; the beeper,
 the AY or YM2149 on the FM-1's second core, TurboSound; tapes (`.tap`, `.tzx`: loaded at once or at their own speed,
 recorded with REC), snapshots (`.z80`, `.sna`: eight slots a program), TR-DOS and +3 disks; key maps and macros; all

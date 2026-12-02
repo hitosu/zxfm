@@ -30,14 +30,18 @@ One page, dark ("studio night", as PT/FM's landing at hitosu.github.io/ptfm/), f
 3. **Features:** a real ZX/FM screen each, all on ZX/FM's own ROM (nothing of the original ROMs on the page): GLO's
    menu, its own ROM, the seven models, the 128K, the AY, tapes, snapshots, the keys' GAME and JOYSTICK pages, key
    maps, PT/FM/ZX, the demo.
-4. **The four pages,** a card each: INSTALL (with ADD THE DEMO TAPES), EMULATOR, MANUAL, INTERFACE.
-5. **The footer:** the repository, the licence, the root page; custom firmware at one's own risk; no original ROM
+4. **The video,** INTRODUCING ZX/FM for FM-1 on YouTube (`youtu.be/uRYS1nhyIKs`): a 16:9 panel of eight real
+   screens (the 128K's menu and the demo's parts), dimmed, under a play button lit as PLAY's LED; the first press puts
+   YouTube's player (`youtube-nocookie.com`) in the panel's place, nothing from YouTube before; a press with a modifier
+   key, or without scripts, opens YouTube as a link. WATCH ON YOUTUBE below it.
+5. **The four pages,** a card each: INSTALL (with ADD THE DEMO TAPES), EMULATOR, MANUAL, INTERFACE.
+6. **The footer:** the repository, the licence, the root page; custom firmware at one's own risk; no original ROM
    included; not affiliated with M-VAVE or the ZX Spectrum's owners.
 
 - **Support:** the same small pill as PT/FM's landing (GitHub Sponsors).
 - **Fonts:** Archivo (SIL OFL 1.1, `site/fonts/Archivo-LICENSE.txt`) and ZXFM Pixel / ZXFM Pixel Prop, ZX/FM's own
   8 x 8 font (`fw/core/ui/zxfont.txt`, GPL-3.0-only) as outline webfonts. Nothing is loaded from elsewhere.
-- No video yet: a section as PT/FM's (a panel of screens, YouTube's player only when pressed) when one is published.
+- **Nothing is loaded from elsewhere** until the video is played.
 
 ## Its pictures (`site/tools/`)
 
@@ -59,4 +63,4 @@ saved optimised), `color`. No `sounds`: ZX/FM carries no sounds. A listing also 
 
 ## Later
 
-- A video section, when a video of ZX/FM is published.
+- More videos: a card each under the first, as PT/FM's.
