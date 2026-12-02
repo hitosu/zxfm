@@ -6,6 +6,9 @@
   python3 -I site/tools/images.py hero HERO.png   hero.html's picture -> site/img/hero.webp (2400 px), hero-phone.webp
                                                   (the FM-1 cropped close, 1200 px) and og.jpg (1200 x 630, for link
                                                   previews)
+  python3 -I site/tools/images.py card            site/screens' four -> img/card.png (480 x 480), the card's picture in
+                                                  The Firmware Hub's catalogue (fmhub.json): the logo, the machines,
+                                                  the demo and PT/FM/ZX, each a real screen at its own size
 """
 import sys
 from pathlib import Path
@@ -26,6 +29,18 @@ def scaled(im, width):
     return im.resize((width, round(im.size[1] * width / im.size[0])), Image.LANCZOS)
 
 
+CARD = ("demo-logo", "menu-machine", "demo-plasma", "ptfmzx")      # (left to right, top to bottom)
+
+
+def card():
+    im = Image.new("RGB", (480, 480))
+    for i, n in enumerate(CARD):
+        im.paste(Image.open(SITE / "screens" / (n + ".png")).convert("RGB"), ((i % 2) * 240, (i // 2) * 240))
+    dest = SITE.parent / "img" / "card.png"
+    im.save(dest, optimize=True)
+    print(dest, im.size, dest.stat().st_size, "B")
+
+
 def hero(src):
     out = SITE / "img"
     out.mkdir(exist_ok=True)
@@ -40,5 +55,7 @@ def hero(src):
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "hero":
         hero(sys.argv[2])
+    elif sys.argv[1:] == ["card"]:
+        card()
     else:
         raise SystemExit(__doc__)

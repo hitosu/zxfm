@@ -131,7 +131,7 @@ and say "skipped" for what is missing.
 | `site/` | the site (specs/site.md), https://hitosu.github.io/zxfm/: `index.html` the landing, `img/` (the hero, og.jpg), `screens/` (ZX/FM's screens), `fonts/` (Archivo, ZXFM Pixel), `tools/` (`site_shots.js`, `hero.html`, `images.py`, `pixfont.py`), `assemble.sh` (the pages out of `dist/`), published by `.github/workflows/pages.yml` |
 | `build/` | what the builds and tests make (ignored) |
 | `fmhub.json` | the firmware's card in The Firmware Hub's catalogue of FM-1 firmwares, read from `main` every three hours: its fields only; `what` plain English, no links, 300 characters at most; `kinds` one of synth, groove, drums, chords, tracker, other; `sounds` none, own, CC0, public domain or licensed with its source; `play` / `cheat` the emulator and the manual on the site (`site/`); no `sounds` (none carried) |
-| `img/card.png` | the card's picture: `tests/zx/prog_host.c`'s `prog-card.png` (the demo's features page, the border's bars above and below; 240 x 240), saved optimised |
+| `img/card.png` | the card's picture in The Firmware Hub's catalogue, 480 x 480: `python3 -I site/tools/images.py card`, four real screens of `site/screens/` (the logo, MACHINE, the demo's plasma, PT/FM/ZX) |
 | `fw/VERSION` | ZX/FM's version (1.0): the firmware's own (the device layer's `PTFM_VERSION`, "1.0 DEV" in a bring-up build) and the install page's |
 
 `fw/web/`: the install page's template (`install.html`), ZX/FM's library client (`zxlink.js`) and the update scripts

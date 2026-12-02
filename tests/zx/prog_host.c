@@ -70,8 +70,7 @@ int main(int argc, char **argv)
         for (i = 0; i < 256u; i++) distinct += att[i] != 0;
         shot("prog-demo.png");
         frames(3530);                   /* (the features' page with the border's bars above and below, the song's
-                                         * positions 14-15 (6-7 are the key maps'): the card's picture, img/card.png,
-                                         * The Firmware Hub's (fmhub.json)) */
+                                         * positions 14-15 (6-7 are the key maps') */
         shot("prog-card.png");
         printf("the demo: %u blocks loaded, the logo %u pixels, the AY sounding %u of 300 frames, the plasma %u colours, "
                "the sound rms %d\n", b, logo, loud, distinct, rms(0, wav_n));

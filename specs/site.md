@@ -57,7 +57,7 @@ The screens are made again when what they show changes (the demo's times with th
 
 `fmhub.json` at the root: The Firmware Hub's card of ZX/FM, read from `main` every three hours: `what` (plain
 English, no links, 300 characters at most), `author`, `kinds` (`other`), `play` (the emulator), `cheat` (the
-manual), `image` (`img/card.png`, 240 x 240: `tests/zx/prog_host.c`'s `prog-card.png`, the demo's features page,
+manual), `image` (`img/card.png`, 480 x 480: `site/tools/images.py card`, four of `site/screens/` (the logo, MACHINE, the demo's plasma, PT/FM/ZX),
 saved optimised), `color`. No `sounds`: ZX/FM carries no sounds. A listing also needs a GitHub release with the
 `.fwsc` and, for a new firmware, the `verify` code the hub sends.
 
