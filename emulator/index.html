@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>ZX/FM · emulator</title>
+<link rel="stylesheet" href="../panel/panel.css">
+<link rel="stylesheet" href="emulator.css">
+</head>
+<body>
+<header class="bar">
+  <div class="logo"><a class="home" href="https://hitosu.github.io/zxfm/" title="ZX/FM's page" aria-label="ZX/FM's page"><b>ZX/FM</b></a> <span>EMULATOR</span></div>
+  <button id="open" title="a tape (.tap, .tzx: loaded with AUTOLOAD) or a snapshot (.sna, .z80); or drop one on the page">OPEN</button>
+  <button id="autoload" title="the 48K: LOAD &quot;&quot;; the 128K: its Tape Loader">AUTOLOAD</button>
+  <button id="reset" title="the machine reset">RESET</button>
+  <button id="m48" title="a 48K (a reset)">48K</button>
+  <button id="m128" title="a 128K (a reset)">128K</button>
+  <button id="save" title="the machine now as a .z80 snapshot, to keep">SAVE</button>
+  <button id="files" title="this page's library (kept by the browser): its files, each with DELETE">FILES</button>
+  <button id="arrows" aria-pressed="false" title="the computer's arrows: the Spectrum's cursor keys (CAPS SHIFT + 5-8), or the joystick (CTRL or TAB its fire; the joystick chosen in GLO's menu, Kempston at first)">ARROWS: CURSOR</button>  <span class="state warn" id="state">OFF: A CLICK OR A KEY SWITCHES IT ON</span>
+  <input type="file" id="file" accept=".tap,.tzx,.sna,.z80,.dsk,.trd,.scl,.zxmap,.rom,.zip" hidden>
+</header>
+<div class="stage">
+  <div class="centre">
+    <main class="room" id="fm1"></main>
+  </div>
+  <aside class="side" id="side" hidden aria-label="a library's files">
+    <div class="side-head"><b id="side-title"></b><button id="side-close" title="close the files">CLOSE</button></div>
+    <div class="files" id="files-list" hidden></div>
+  </aside>
+</div>
+<footer class="help">
+  <p>The computer's keyboard is the Spectrum's: <b>SHIFT</b> CAPS SHIFT, <b>CTRL</b> or <b>ALT</b> SYMBOL SHIFT,
+  <b>BACKSPACE</b> DELETE, <b>ESC</b> BREAK, the arrows CAPS SHIFT + 5-8 (or the joystick, CTRL or TAB its fire: ARROWS),
+  <b>, . / ; ' - =</b> through SYMBOL SHIFT. A gamepad is the joystick (GLO's menu chooses which: Kempston at first).
+  The FM-1's own controls work as on the device: GLO its menu (REC a
+  submenu, GLO back), PLAY the tapes and their blocks, SAVE / ARP the snapshot slot, SEL and OCT+ ENTER, OCT- BREAK,
+  SELECT and K4 the cursor up and down, K3 left and right, HOME held 2 s RESET, PRESETS the note keys' page (the
+  keyboard's rows, then JOYSTICK; a picture shows them).</p>
+  <p class="mono" id="machine-state"></p>
+</footer>
+<!-- classic scripts, not modules: Chrome refuses module scripts from file://. The panel (the virtual FM-1) is
+     PT/FM's (../panel/README.md) -->
+<script src="../panel/layout.js"></script>
+<script src="../panel/device.js"></script>
+<script src="worklet.js"></script>
+<script src="../fw/web/zxzip.js"></script>
+<script src="../fw/web/zxprn.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

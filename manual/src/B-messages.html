@@ -1,0 +1,63 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="messages" data-kind="appendix">
+<h2>Messages</h2>
+<p class="lead">The toasts ZX/FM shows at the foot of the screen, in order.</p>
+<table>
+<thead><tr><th>Message</th><th>Means</th></tr></thead>
+<tbody>
+<tr><td><samp class="msg">ZX/FM 48K</samp></td><td>switched on</td></tr>
+<tr><td><samp class="msg">DELETED: name</samp>, <samp class="msg">NOT DELETED: name</samp></td><td>a file deleted (or the flash failed)</td></tr>
+<tr><td><samp class="msg">DISK IN: name</samp></td><td>a disk in the +3's drive, the +3 started with it</td></tr>
+<tr><td><samp class="msg">NEW DISK IN: name</samp></td><td>DISK &gt; NEW DISK: a blank +3 disk made and in the drive</td></tr>
+<tr><td><samp class="msg">DISK: CHANGES KEPT</samp></td><td>what was written on the disk, kept in the flash</td></tr>
+<tr><td><samp class="msg">PRINTED: PRINTOUT 1.PRN</samp></td><td>the ZX Printer's paper so far kept in the library (the install page's GET gives it as a picture)</td></tr>
+<tr><td><samp class="msg">NO ROOM: PRINTOUT NOT KEPT</samp>, <samp class="msg">PRINTOUT NOT KEPT: name</samp></td><td>the library is full, or the flash failed: that paper is lost</td></tr>
+<tr><td><samp class="msg">ZX PRINTER: ON</samp>, <samp class="msg">ZX PRINTER: OFF</samp>, <samp class="msg">ZX PRINTER: NOT ON THIS MACHINE</samp></td><td>MACHINE &gt; ZX PRINTER changed (the +2A / +3 and the Pentagon take none)</td></tr>
+<tr><td><samp class="msg">DISK: NO ROOM FOR ITS CHANGES</samp></td><td>the library is full: delete a file, or what was written is lost at power-off</td></tr>
+<tr><td><samp class="msg">EMPTY: name</samp></td><td>SEL on a slot with nothing saved</td></tr>
+<tr><td><samp class="msg">FAST ON</samp>, <samp class="msg">FAST OFF</samp></td><td>a map's FAST</td></tr>
+<tr><td><samp class="msg">FAST FORWARD</samp></td><td>the TAPE overlay's SEL: the load under way, fast</td></tr>
+<tr><td><samp class="msg">HOLD HOME: RESET</samp></td><td>keep holding: a long hold's action is coming</td></tr>
+<tr><td><samp class="msg">ITS TAPE IS GONE: name</samp></td><td>a snapshot loaded whose tape is no longer in the library</td></tr>
+<tr><td><samp class="msg">LOADED: name</samp></td><td>a snapshot loaded</td></tr>
+<tr><td><samp class="msg">MACHINE: 128K</samp></td><td>the machine changed</td></tr>
+<tr><td><samp class="msg">MACRO: NAME</samp></td><td>a macro started</td></tr>
+<tr><td><samp class="msg">RECORDING MACRO 1: GLO STOPS</samp></td><td>KEYS &gt; MACROS &gt; RECORD: the keys you type are recorded</td></tr>
+<tr><td><samp class="msg">MACRO 1: PRESS A KEY FOR IT</samp>, <samp class="msg">MACRO FULL: PRESS A KEY FOR IT</samp></td><td>a macro recorded (full: it stopped at 120 steps): the next note key or button gets it, GLO none</td></tr>
+<tr><td><samp class="msg">MACRO 1 ON 05</samp>, <samp class="msg">MACRO 1 KEPT, NO KEY</samp></td><td>its key given, or none</td></tr>
+<tr><td><samp class="msg">NOTHING RECORDED</samp>, <samp class="msg">NO ROOM FOR A MACRO</samp>, <samp class="msg">MACRO NOT KEPT</samp></td><td>no key typed while it recorded; 16 macros or 256 steps already; the library full</td></tr>
+<tr><td><samp class="msg">MAKING ROOM</samp></td><td>files moved to make room in one piece</td></tr>
+<tr><td><samp class="msg">MAP: NAME</samp></td><td>a key map in use</td></tr>
+<tr><td><samp class="msg">MAP LINE 3: NOT AN INPUT</samp></td><td>a line of a map just sent was refused (the first; the
+rest of the map works)</td></tr>
+<tr><td><samp class="msg">MUTED</samp>, <samp class="msg">SOUND ON</samp></td><td>a map's MUTE</td></tr>
+<tr><td><samp class="msg">NO FILES: SEND ONE FROM A PC</samp>, <samp class="msg">NO TAPES: SEND ONE FROM A PC</samp></td><td>the library has none</td></tr>
+<tr><td><samp class="msg">NO ROOM: DELETE A FILE</samp></td><td>the library is full</td></tr>
+<tr><td><samp class="msg">NO TAPE IN</samp>, <samp class="msg">NO DISK IN</samp></td><td>nothing to play or eject</td></tr>
+<tr><td><samp class="msg">NOT A TAPE</samp>, <samp class="msg">NOT A SNAPSHOT</samp>, <samp class="msg">NOT A DISK (.DSK, .TRD, .SCL)</samp></td><td>a file sent that ZX/FM cannot read: not kept</td></tr>
+<tr><td><samp class="msg">NOT LOADED: name</samp></td><td>a snapshot for a machine this build does not have, or damaged</td></tr>
+<tr><td><samp class="msg">NOT SAVED</samp></td><td>the flash failed: try again</td></tr>
+<tr><td><samp class="msg">PAUSED</samp>, <samp class="msg">GOING ON</samp></td><td>a map's PAUSE</td></tr>
+<tr><td><samp class="msg">RECEIVING name</samp></td><td>a file coming from the computer</td></tr>
+<tr><td><samp class="msg">ROM IN: name</samp></td><td>a ROM file taken into the library</td></tr>
+<tr><td><samp class="msg">ROMS IN: RESET STARTS ON THEM</samp></td><td>the ROMs of the machine running (on ZX/FM's own) came: a reset starts it
+on them</td></tr>
+<tr><td><samp class="msg">NOT A SPECTRUM ROM ZX/FM KNOWS</samp></td><td>a <code>.rom</code> with no part ZX/FM knows: refused</td></tr>
+<tr><td><samp class="msg">ZX/FM 48K: ZX/FM'S OWN ROM</samp>, <samp class="msg">ZX/FM ROM: 128K</samp>, <samp class="msg">RESET, ZX/FM
+ROM: 48K</samp></td><td>the machine runs ZX/FM's own ROM: its own ROMs are not in the library (<a href="#machines-own-rom">chapter
+11</a>)</td></tr>
+<tr><td><samp class="msg">REC: SAVE GOES TO A NEW TAPE</samp>, <samp class="msg">REC STOPPED: name</samp></td><td>recording started; stopped, the tape made</td></tr>
+<tr><td><samp class="msg">SAVING</samp>, <samp class="msg">SAVED: name</samp></td><td>a snapshot being written, written</td></tr>
+<tr><td><samp class="msg">SAVE STOPPED: NOT RECORDED</samp></td><td>REC with TAPE LOADS REAL: a SAVE broken off (BREAK), that block not recorded</td></tr>
+<tr><td><samp class="msg">SETTINGS NOT SAVED</samp></td><td>the menu's options could not be kept (the library full)</td></tr>
+<tr><td><samp class="msg">SLOT: name</samp></td><td>a map's SLOT+ / SLOT-: the current slot</td></tr>
+<tr><td><samp class="msg">TAPE IN</samp></td><td>a tape put in</td></tr>
+<tr><td><samp class="msg">THE LOAD GOES ON</samp></td><td>the TAPE overlay's PLAY on the block a loader waits for</td></tr>
+<tr><td><samp class="msg">THE UPLOAD STOPPED</samp></td><td>a file from the computer cut short: nothing kept</td></tr>
+<tr><td><samp class="msg">THIS TAPE NEEDS A 128K</samp></td><td>a tape whose BASIC uses PLAY or SPECTRUM, put in on the 16K or the 48K:
+MACHINE &gt; 128K plays it (the 48K stops at them, as a real one does)</td></tr>
+<tr><td><samp class="msg">WAIT: A FILE IS COMING IN</samp></td><td>a save while a file is coming: after it</td></tr>
+</tbody>
+</table>
+</section>

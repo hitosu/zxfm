@@ -1,0 +1,134 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="ptfmzx" data-kind="screen">
+<h2>PT/FM/ZX, the AY tracker</h2>
+<p class="lead">PT/FM/ZX is a tracker for the 128K that comes with ZX/FM: songs for the AY sound chip, written on
+the FM-1 itself, three tracks or six on TurboSound, saved on tape.</p>
+
+<section class="topic" id="ptfmzx-start">
+<h3>Starting it</h3>
+<p>The install page's ADD THE DEMO TAPES puts <code>PTFMZX.TAP</code> and its key map <code>PTFMZX.ZXMAP</code> into the
+library. Pick the 128K (GLO's MACHINE &gt;), put the tape in from FILES &gt; and AUTOLOAD it. The map is PT/FM/ZX's own:
+it is in use while its tape is in (<samp class="msg">MAP: PTFMZX</samp>), so the note keys play notes and the knobs change
+values. PT/FM/ZX starts with a song in it, the one ZX/FM's demo plays: press <kbd>PLAY</kbd> to hear it.</p>
+<div class="figs"><figure data-shot="ptfmzx-pattern"><figcaption>The pattern's page</figcaption></figure>
+<figure data-shot="ptfmzx-playing"><figcaption>The song playing</figcaption></figure></div>
+</section>
+
+<section class="topic" id="ptfmzx-screen">
+<h3>The pattern's page</h3>
+<p>The top line is the song: its name, PLAY or STOP, the position and its pattern (POS, PAT), the speed (SPD, frames a
+row), the octave and the instrument. The next line names the tracks, and STEP the rows an entry moves the cursor on.
+The bottom lines show the keys, or what was done last (<samp class="msg">TRACK COPIED</samp>, <samp class="msg">SAVED</samp>
+...).</p>
+<p>Between them are the pattern's rows, the three tracks side by side. A cell is nine characters, for example
+<code>C-401F310</code>: the note (<code>C-4</code>), the instrument (<code>01</code>), the volume (<code>F</code>) and
+a command with its byte (<code>310</code>), each in its own colour. The cursor's row is on blue, every fourth row is
+bright, and the field under the cursor is black on white. While the song plays the page follows it.</p>
+</section>
+
+<section class="topic" id="ptfmzx-keys">
+<h3>Writing notes</h3>
+<p>The note keys from C4 (<kbd class="n">08</kbd>) up are a piano of two octaves, from the octave shown; a note is entered at the cursor and
+heard on its track. The cursor then moves on by the step.</p>
+<table class="keys">
+<thead><tr><th>On the FM-1</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><kbd class="n">08-27</kbd> (C4 to G5)</td><td>a note (the Spectrum's Z S X D C V G B H N J M, Q 2 W 3 E R 5 T)</td></tr>
+<tr><td><kbd class="n">01</kbd> (F3)</td><td>OFF: the note ends</td></tr>
+<tr><td><kbd class="n">03</kbd> (G3)</td><td>the field under the cursor cleared</td></tr>
+<tr><td><kbd>OCT-</kbd> <kbd>OCT+</kbd></td><td>the octave</td></tr>
+<tr><td><kbd>SELECT</kbd></td><td>the cursor's row</td></tr>
+<tr><td><kbd>K1</kbd></td><td>the cursor's field (note, instrument, volume, command, its byte), and on to the next track</td></tr>
+<tr><td><kbd>K2</kbd></td><td>the instrument entered with notes</td></tr>
+<tr><td><kbd>PRESETS</kbd></td><td>the step: 0 to 15 rows an entry moves the cursor on</td></tr>
+<tr><td><kbd>PLAY</kbd></td><td>the song from the cursor's position, or stop</td></tr>
+<tr><td><kbd>SEL</kbd></td><td>the cursor's pattern played again and again</td></tr>
+</tbody>
+</table>
+<p>A note takes the instrument shown (<kbd>K2</kbd>) and full volume. The instrument, volume and command fields take hex
+values, 0-9 and A-F, from a Spectrum keyboard: the interface page's, or the computer's with KEYBOARD TO IT.</p>
+</section>
+
+<section class="topic" id="ptfmzx-song">
+<h3>The song: positions and patterns</h3>
+<p>A song is an order of positions, each playing a pattern; it plays them in order and goes back to its loop position
+at the end. A pattern has 1 to 64 rows; the editor keeps 16 patterns (8 with six tracks).</p>
+<table class="keys">
+<thead><tr><th>On the FM-1</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><kbd>K3</kbd></td><td>the position</td></tr>
+<tr><td><kbd>K4</kbd></td><td>the pattern at this position</td></tr>
+<tr><td><kbd>ALGORITHM</kbd></td><td>the speed (frames a row)</td></tr>
+<tr><td><kbd>LFO</kbd></td><td>a new position after this one, its pattern the next free one</td></tr>
+<tr><td><kbd>FX</kbd></td><td>the song loops back here at its end</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="topic" id="ptfmzx-edit">
+<h3>Copy, paste, undo</h3>
+<table class="keys">
+<thead><tr><th>On the FM-1</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><kbd class="n">02</kbd> (F#3)</td><td>the mark at the cursor's row (again on its row: cleared)</td></tr>
+<tr><td><kbd>ARP</kbd></td><td>tap: the cursor's track copied (with a mark: the rows from it to the cursor); held: the whole pattern
+copied; two taps: the track cut</td></tr>
+<tr><td><kbd>HOME</kbd></td><td>tap: pasted at the cursor (a track into the cursor's track, a pattern over this one); held 2 s: RESET</td></tr>
+<tr><td><kbd class="n">04</kbd> (G#3)</td><td>undo: the pattern as it was before its last change; again: the change again</td></tr>
+<tr><td><kbd class="n">05</kbd> (A3)</td><td>a row inserted in the cursor's track (the rest moves down)</td></tr>
+<tr><td><kbd class="n">07</kbd> (B3)</td><td>the cursor's row taken out of its track (the rest moves up)</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="topic" id="ptfmzx-commands">
+<h3>Commands</h3>
+<p>A cell's command acts while its row plays:</p>
+<table>
+<thead><tr><th>Command</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>0xy</code></td><td>arpeggio: the note, then +x and +y semitones, a frame each</td></tr>
+<tr><td><code>1xx</code> <code>2xx</code></td><td>slide up / down by xx a frame</td></tr>
+<tr><td><code>3xx</code></td><td>glide to the note at xx a frame (the instrument is not restarted)</td></tr>
+<tr><td><code>4xy</code></td><td>vibrato: speed x, depth y</td></tr>
+<tr><td><code>8xx</code> <code>9xx</code></td><td>the AY's hardware envelope: its shape, its period</td></tr>
+<tr><td><code>Fxx</code></td><td>the speed</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="topic" id="ptfmzx-instruments">
+<h3>Instruments</h3>
+<p><kbd>ENV</kbd> opens the instrument's page (and goes back). An instrument is a list of steps, one a frame, each
+with a volume (0-15), tone, noise and the buzz on or off, the noise period, a semitone offset and a fine offset; it
+plays them in order and loops from its loop step, or holds its last. The buzz puts the track on the AY's envelope, a
+saw wave at the note's own pitch: the bass that sounds like the AY.</p>
+<table class="keys">
+<thead><tr><th>On the FM-1</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><kbd>SELECT</kbd> <kbd>K1</kbd></td><td>the step, the field</td></tr>
+<tr><td><kbd>K4</kbd></td><td>the field's value</td></tr>
+<tr><td><kbd>FX</kbd></td><td>the loop starts at this step</td></tr>
+<tr><td><kbd>K2</kbd></td><td>the instrument</td></tr>
+<tr><td><kbd>ENV</kbd></td><td>back to the pattern</td></tr>
+</tbody>
+</table>
+<div class="figs"><figure data-shot="ptfmzx-instrument"><figcaption>The instrument's page</figcaption></figure></div>
+</section>
+
+<section class="topic" id="ptfmzx-six">
+<h3>Six tracks on TurboSound</h3>
+<p>Hold <kbd>LFO</kbd> to switch between three tracks and six (the song stops). With six, tracks A-C play on the first AY
+and D-F on the second: switch on TurboSound in GLO's SOUND &gt; to hear them. Three tracks are shown at a time, the ones
+the cursor is in; <kbd>K1</kbd> moves on from C to D. Nothing is lost either way: going back to three, D-F become patterns
+of their own.</p>
+</section>
+
+<section class="topic" id="ptfmzx-tape">
+<h3>Saving and loading songs</h3>
+<p>A song is saved onto tape, as a Spectrum would: press <kbd>REC</kbd> first (a new tape in the library), then
+<kbd>EDIT</kbd> saves the song, named after it (<samp class="msg">SAVED</samp>). <kbd>SEQ</kbd> loads the next song from
+the tape that is in: put a song's tape in from GLO's TAPE &gt; and PT/FM/ZX keeps running, its map still in use. <code>PTFMZX-DEMO-SONG.TAP</code> holds the demo's song on its own.</p>
+</section>
+</section>

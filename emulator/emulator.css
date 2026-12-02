@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+ * Copyright (C) 2026 Vasily Kazantsev */
+/* ZX/FM emulator: the page's frame around the panel (../panel/panel.css): a bar on top, the panel, a help line */
+html, body { margin: 0; height: 100%; background: #111; color: #ddd; font: 14px/1.4 system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: #000;
+       border-bottom: 1px solid #333; }
+.bar .logo { font-weight: 700; letter-spacing: .08em; margin-right: 8px; }
+.bar .logo b { color: #fff; }
+.bar .logo a.home { color: inherit; text-decoration: none; } .bar .logo a.home:hover b { text-decoration: underline; }   /* (ZX/FM: its page, the site) */
+.bar .logo span { color: #8cf; font-weight: 600; }
+.bar button { background: #222; color: #eee; border: 1px solid #555; border-radius: 4px; padding: 5px 12px;
+              font: 600 13px system-ui, sans-serif; letter-spacing: .04em; cursor: pointer; }
+.bar button:hover { background: #333; }
+.bar.fm1 { background: #0a0a14; padding-top: 4px; }
+.bar button:disabled { opacity: .4; cursor: default; }
+.bar button[aria-pressed="true"] { background: #264; border-color: #6c8; }
+.state { margin-left: 8px; font-size: 12px; letter-spacing: .04em; color: #9d9; }
+.state.warn { color: #fc6; }
+.stage { flex: 1; min-height: 0; display: flex; }
+.centre { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.room { flex: 1; min-height: 0; position: relative; width: 100%; max-width: 1200px; margin: 8px auto 0; }
+/* the files: a side panel on the right (over the page on a narrow one) */
+.side { width: 380px; flex: none; overflow: auto; background: #0b0b0b; border-left: 1px solid #333; padding: 8px 12px; }
+.side-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; letter-spacing: .06em; color: #fff; }
+.side-head b { flex: 1; font-size: 13px; }
+.side-head button { background: #222; color: #eee; border: 1px solid #555; border-radius: 4px; padding: 2px 10px;
+    font: 600 12px system-ui, sans-serif; cursor: pointer; }
+@media (max-width: 860px) {
+  .side { position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 92vw); z-index: 10; box-shadow: -8px 0 24px #000; }
+}
+.help { padding: 6px 12px 10px; font-size: 12px; color: #aaa; border-top: 1px solid #333; }
+.help p { margin: 2px 0; }
+.help .mono { font-family: ui-monospace, monospace; color: #8a8; }
+.files { margin: 6px 0 2px; font-family: ui-monospace, monospace; color: #ccc; font-size: 12px; }
+.files p { color: #8a8; }
+.files .file { display: flex; gap: 12px; align-items: center; padding: 2px 0; border-bottom: 1px solid #2a2a2a; }
+.files .file span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.files .file button { background: #222; color: #eee; border: 1px solid #555; border-radius: 4px; padding: 2px 8px;
+    font: inherit; font-size: 11px; cursor: pointer; }

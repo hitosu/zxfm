@@ -1,0 +1,11 @@
+{
+  "what": "A ZX Spectrum: the 16K, 48K, 128K, +2, +2A, +3 and Pentagon, on its own ROM and BASIC written from scratch or your ROMs. The AY and TurboSound on the second core, tapes, snapshots, TR-DOS and +3 disks, every key and knob mappable, joysticks, mice, the ZX Printer, USB audio.",
+  "author": "hitosu",
+  "kinds": [
+    "other"
+  ],
+  "play": "https://hitosu.github.io/zxfm/emulator/",
+  "cheat": "https://hitosu.github.io/zxfm/manual/",
+  "image": "img/card.png",
+  "color": "#00FFFF"
+}

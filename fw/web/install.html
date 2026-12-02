@@ -1,0 +1,360 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev
+     ZX/FM's install page (fw/tools/make_installer.py fills in the package, its identity and checksum, ZX/FM's
+     zxlink.js and the update scripts fm1pkg.js and fm1ota.js: GPL-3.0-only, Leo Kuroshita, Hügelton Instruments,
+     with Vasily Kazantsev's changes). One file, nothing fetched: it opens from the disk. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>ZX/FM · install</title>
+<style>
+:root { color-scheme: dark; --bg: #111; --card: #000; --line: #333; --text: #ddd; --dim: #999; --faint: #666;
+        --ok: #9d9; --warn: #fc6; --bad: #f87; --hi: #8cf; --key: #fe6; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { margin: 0; font-size: 30px; letter-spacing: .06em; }
+h1 b { color: #fff; } h1 span { color: var(--hi); font-weight: 600; }
+a.home { color: inherit; text-decoration: none; } a.home:hover b { text-decoration: underline; }   /* (ZX/FM: its page, the site) */
+.sub { color: var(--dim); margin: 2px 0 18px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+.card + .card { margin-top: 16px; }
+h2 { margin: 0 0 10px; font-size: 14px; letter-spacing: .12em; color: var(--hi); font-weight: 600; }
+button { background: #222; color: #eee; border: 1px solid #555; border-radius: 4px; padding: 8px 16px;
+         font: 600 14px system-ui, sans-serif; letter-spacing: .05em; cursor: pointer; }
+button:hover:not(:disabled) { background: #333; }
+button:disabled { opacity: .4; cursor: default; }
+button.big { width: 100%; padding: 12px; font-size: 16px; background: #143; border-color: #6c8; }
+button.small { padding: 2px 9px; font-size: 12px; font-weight: 500; }
+button.danger { border-color: #a55; }
+.chip { font: 13px/1.5 ui-monospace, monospace; color: var(--dim); }
+.chip b { color: #fff; font-weight: 400; }
+.status { margin: 10px 0 0; min-height: 1.5em; font-size: 14px; letter-spacing: .03em; }
+.status.ok { color: var(--ok); } .status.warn { color: var(--warn); } .status.bad { color: var(--bad); }
+.bar { height: 8px; background: #222; border-radius: 4px; overflow: hidden; margin-top: 10px; }
+.bar i { display: block; height: 100%; width: 0; background: #6c8; transition: width .2s; }
+.note { color: var(--faint); font-size: 13px; margin: 10px 0 0; }
+.note b { color: var(--dim); font-weight: 600; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.files { margin-top: 10px; font: 13px/1.4 ui-monospace, monospace; }
+.file { display: grid; grid-template-columns: 1fr auto auto auto auto; gap: 10px; align-items: center; padding: 4px 0;
+        border-bottom: 1px solid #222; }
+.file .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #eee; }
+.file .kind { color: var(--dim); } .file .size { color: var(--dim); text-align: right; min-width: 7em; }
+.blocks { display: flex; gap: 1px; margin-top: 10px; height: 14px; }
+.blocks i { flex: 1; background: #1c1c1c; }
+.blocks i.gap { flex: 0 0 6px; background: transparent; }
+.blocks[hidden] { display: none; }               /* (its display: flex would keep a hidden strip shown) */
+.drop { border: 1px dashed #444; border-radius: 6px; padding: 10px; text-align: center; color: var(--faint); margin-top: 10px; font-size: 13px; }
+.drop.over { border-color: var(--hi); color: var(--hi); }
+/* CLEAN INSTALL: a switch (a checkbox drawn as one); on is red: it erases */
+.switch { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; cursor: pointer; font-size: 13px; color: var(--dim); }
+.switch input { appearance: none; flex: 0 0 34px; height: 18px; margin: 1px 0 0; border-radius: 9px; background: #333; position: relative; cursor: pointer; transition: background .15s; }
+.switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #ccc; transition: left .15s; }
+.switch input:checked { background: #c33; }
+.switch input:checked::after { left: 18px; background: #fff; }
+.switch b { display: block; color: #eee; }
+.switch input:checked + span b { color: #f66; }
+footer { color: var(--faint); font-size: 12px; margin-top: 22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><a class="home" href="https://hitosu.github.io/zxfm/" title="ZX/FM's page" aria-label="ZX/FM's page"><b>ZX/FM</b></a> <span>INSTALL</span></h1>
+  <p class="sub">A ZX Spectrum on the M-VAVE FM-1. Chrome or Edge on a computer (Web MIDI), the FM-1 on USB.</p>
+
+  <section class="card" aria-labelledby="h-install">
+    <h2 id="h-install">INSTALL</h2>
+    <div class="chip" id="pkg">THE PACKAGE: CHECKING…</div>
+    <div style="margin-top:12px"><button class="big" id="install" disabled>INSTALL ZX/FM</button></div>
+    <label class="switch"><input type="checkbox" id="clean" role="switch">
+      <span><b>CLEAN INSTALL</b>INSTALL also empties the FM-1's library: every tape, snapshot, disk, key map, ROM and printout
+        in it, and ZX/FM's settings. Nothing of it can be brought back: GET what you want to keep first (below).</span></label>
+    <div class="bar"><i id="progress"></i></div>
+    <p class="status" id="install-status"></p>
+    <p class="note">The FM-1 may run anything (ZX/FM, PT/FM, its own firmware): the install goes through its update mode
+      and keeps nothing of the old firmware. An install cut short (a cable pulled): press INSTALL again, it goes on.
+      <b>OCT-</b> held while the FM-1 is switched on starts its update mode whatever it runs. ZX/FM's library (below)
+      stays through an install (CLEAN INSTALL empties it); another firmware's data in the same flash (PT/FM's library) is not kept: ZX/FM's files
+      take its place as they come.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-library" id="library">
+    <h2 id="h-library">LIBRARY</h2>
+    <div class="row">
+      <button id="connect">CONNECT</button>
+      <button id="add" disabled>ADD FILES</button>
+      <button id="demo" disabled hidden title="ZX/FM's demo (128K) and PT/FM/ZX, the AY tracker, with its key map: into the library, nothing started">ADD THE DEMO TAPES</button>
+      <button id="refresh" disabled>REFRESH</button>
+      <span class="chip" id="lib-state">NOT CONNECTED</span>
+    </div>
+    <input type="file" id="pick" accept=".tap,.tzx,.sna,.z80,.dsk,.trd,.scl,.zxmap,.rom,.zip" multiple hidden>
+    <p class="status" id="lib-status"></p>
+    <div class="blocks" id="blocks" hidden></div>
+    <div class="files" id="files"></div>
+    <div class="drop" id="drop">Tapes (.tap, .tzx), snapshots (.sna, .z80), disks (.dsk for the +3, .trd and .scl for TR-DOS) and key maps (.zxmap), or a .zip of them: drop them
+      here, or ADD FILES (ADD THE DEMO TAPES: ZX/FM's own demo for the 128K and PT/FM/ZX, the AY tracker). Each goes into the FM-1's library (the last one sent is put in: a tape ready for AUTOLOAD, a
+      snapshot loaded, a disk in drive A and its machine started with it: the +2A/+3, or the Pentagon booting a TR-DOS disk).</div>
+    <p class="note">The library lives in the FM-1's flash outside the firmware (412 KB): files of any size up to 307 KB.
+      GET saves a file back to this computer, as it was sent or recorded on the FM-1 (REC); a printout of the ZX Printer as
+      a picture (PNG).</p>
+  </section>
+
+  <footer>ZX/FM: GPL-3.0-only, Vasily Kazantsev. The update scripts (fm1pkg.js, fm1ota.js): GPL-3.0-only, Leo
+    Kuroshita, Hügelton Instruments. The firmware is built on PT/FM's device layer (GPL-3.0-only) and carries three
+    files of JieLi's AC79 SDK (Apache-2.0). <span id="roms"></span></footer>
+</div>
+<script>/*LIB*/</script>
+<script>
+(() => {
+  "use strict";
+  const meta = /*META*/;
+  const PROGS = /*PROGS*/;                       /* ZX/FM's own programs (make_installer.py --programs): ADD THE DEMO TAPES */
+  const PKG = "/*PKG*/";
+  const $ = (id) => document.getElementById(id);
+  let image = null, access = null, link = null, busy = false;
+  const say = (el, text, cls) => { el.textContent = text; el.className = "status" + (cls ? " " + cls : ""); };
+  const kb = (n) => (n / 1024).toFixed(n < 10240 ? 1 : 0) + " KB";
+
+  /* the package it carries: checked before it is offered (its length, its SHA-256, its identity) */
+  (async () => {
+    const pkg = Uint8Array.from(atob(PKG), (c) => c.charCodeAt(0));
+    const sha = await sha256hex(pkg);
+    if (pkg.length !== meta.size || sha !== meta.sha256 || productOf(pkg) !== meta.product) {
+      $("pkg").innerHTML = "THE PACKAGE: <b>DAMAGED</b> (this page's copy is not whole: get the page again)";
+      return;
+    }
+    image = logicalImage(pkg);
+    $("pkg").innerHTML = "THE PACKAGE: <b>" + meta.product + "</b>" + (meta.debug ? " (the debug build)" : "") +
+      (meta.version ? ", " + meta.version : "") + ", " + kb(pkg.length);
+    if (meta.roms) $("roms").textContent = "It holds the Spectrum's ROMs (" + meta.roms + "), Amstrad's, under their terms.";
+    $("install").disabled = false;
+  })();
+
+  async function midi() {
+    if (access) return access;
+    if (!navigator.requestMIDIAccess) throw Object.assign(new Error("NO WEB MIDI IN THIS BROWSER: CHROME OR EDGE"), { code: "nomidi" });
+    access = await navigator.requestMIDIAccess({ sysex: true });
+    return access;
+  }
+
+  /* INSTALL: an install left in the update mode goes on, else the running firmware hands over to the update loader */
+  const WORDS = {
+    notfound: "NO FM-1 FOUND: THE USB CABLE, AND NO OTHER PAGE OR APP USING ITS MIDI",
+    stopped: "THE FM-1 STOPPED ANSWERING: PRESS INSTALL AGAIN (IT GOES ON FROM THE UPDATE MODE)",
+    lost: "THE FM-1 WENT AWAY (THE CABLE?): PRESS INSTALL AGAIN, IT GOES ON",
+    noloader: "THE UPDATE MODE DID NOT COME UP: REPLUG THE CABLE AND PRESS INSTALL AGAIN",
+    noreturn: "WRITTEN; THE FM-1 DID NOT COME BACK: SWITCH IT OFF AND ON",
+    badreq: "THE FM-1 ASKED FOR SOMETHING THIS PACKAGE DOES NOT HAVE",
+  };
+  function step(what, n, end) {
+    const s = $("install-status"), bar = $("progress");
+    if (what === "start") say(s, "THE FM-1 (" + n + ") HANDS OVER TO ITS UPDATE LOADER…");
+    else if (what === "verify") say(s, "THE FM-1 READS THE PACKAGE (" + n + ")…");
+    else if (what === "loader") say(s, "THE UPDATE LOADER STARTS…");
+    else if (what === "write") { bar.style.width = Math.min(100, n / 1179 * 100).toFixed(1) + "%"; say(s, "WRITING ZX/FM… " + Math.min(100, Math.round(n / 1179 * 100)) + "%"); }
+    else if (what === "reboot") say(s, "WRITTEN: THE FM-1 RESTARTS…");
+    else if (what === "done") { bar.style.width = "100%"; say(s, "DONE: THE FM-1 RUNS ZX/FM (" + n + ")", "ok"); }
+  }
+  /* CLEAN INSTALL: the library emptied before the install (ZX/FM running: its settings too, read again at the start)
+     and after it (an FM-1 in its update mode or on another firmware: what ZX/FM finds of an older library) */
+  const cleanOn = () => $("clean").checked;
+  $("clean").addEventListener("change", () => { $("install").textContent = cleanOn() ? "CLEAN INSTALL ZX/FM" : "INSTALL ZX/FM"; });
+  async function emptyLibrary(tries) {
+    for (let t = 0; t < tries; t++) {
+      const l = await ZxLink.find(await midi());
+      if (l) {
+        const ok = await l.clear((n) => say($("install-status"), "EMPTYING THE LIBRARY: " + n + (n === 1 ? " FILE" : " FILES") + " LEFT…"));
+        l.close();
+        return ok ? "empty" : "failed";
+      }
+      if (t + 1 < tries) await new Promise((r) => setTimeout(r, 1000));
+    }
+    return "none";
+  }
+  $("install").addEventListener("click", async () => {
+    if (busy || !image) return;
+    busy = true;
+    $("install").disabled = true;
+    $("progress").style.width = "0";
+    say($("install-status"), "LOOKING FOR THE FM-1…");
+    if (link) { link.close(); link = null; libOff(); }
+    const clean = cleanOn();
+    try {
+      const before = clean ? await emptyLibrary(1) : "none";
+      if (before === "failed") throw new Error("THE LIBRARY WAS NOT EMPTIED: NOTHING INSTALLED, PRESS INSTALL AGAIN");
+      const up = new Updater(await midi(), (t) => console.log(t));
+      let done = false;
+      if (await up.resume(image, step)) {          /* (the update mode was up: written; then its return) */
+        step("reboot");
+        const back = await up.waitFor((id) => !/^ota-/i.test(id.model), 60000);
+        if (!back) throw Object.assign(new Error(), { code: "noreturn" });
+        back.link.close();
+        if (back.id.text !== meta.product) throw Object.assign(new Error(), { code: "mismatch", detail: back.id.text });
+        step("done", back.id.text);
+        done = true;
+      }
+      if (!done) await up.install(image, meta.product, step);
+      if (clean) {                                 /* (ZX/FM back: what it found of a library emptied too) */
+        await new Promise((r) => setTimeout(r, 2500));
+        const after = await emptyLibrary(10);
+        if (after !== "empty") say($("install-status"), "INSTALLED; THE LIBRARY WAS NOT EMPTIED: PRESS CLEAN INSTALL AGAIN", "bad");
+        else say($("install-status"), before === "empty" ? "DONE: ZX/FM INSTALLED CLEAN, AN EMPTY LIBRARY" :
+                 "DONE: ZX/FM INSTALLED, ITS LIBRARY EMPTY (SWITCH THE FM-1 OFF AND ON FOR THE SETTINGS' DEFAULTS)", after === "empty" ? "ok" : "bad");
+        setTimeout(connect, 100);                  /* (after this handler: connect waits while busy) */
+      } else setTimeout(connect, 2500);            /* (the library of the ZX/FM just installed) */
+    } catch (e) {
+      const w = e.code === "mismatch" ? "INSTALLED, BUT THE FM-1 SAYS " + e.detail :
+                e.code === "foreign" ? "THE FM-1 IS IN ANOTHER FIRMWARE'S UPDATE MODE (" + e.detail + "): FINISH THAT WITH ITS OWN UPDATER, OR SWITCH THE FM-1 OFF AND ON" :
+                e.code === "model" ? "NOT AN FM-1: " + e.message : WORDS[e.code] || String(e.message || e).toUpperCase();
+      say($("install-status"), w, "bad");
+    } finally {
+      busy = false;
+      $("install").disabled = !image;
+    }
+  });
+
+  /* LIBRARY: the FM-1 running ZX/FM, over its SysEx */
+  const COLOURS = ["#4c8", "#58c", "#c84", "#a6c", "#cc5", "#5bb", "#c66", "#8a5", "#77d", "#c7a"];
+  function libOff() {
+    for (const id of ["add", "refresh", "demo"]) $(id).disabled = true;
+    $("connect").textContent = "CONNECT";
+    $("lib-state").textContent = "NOT CONNECTED";
+    $("files").replaceChildren();
+    $("blocks").hidden = true;
+  }
+  async function connect() {
+    if (busy) return;
+    try {
+      const a = await midi();
+      if (link) link.close();
+      link = await ZxLink.find(a);
+      if (!link) { libOff(); say($("lib-status"), "NO FM-1 RUNNING ZX/FM ON USB (INSTALL IT ABOVE)", "warn"); return; }
+      $("lib-state").textContent = "CONNECTED: " + link.output.name;
+      for (const id of ["add", "refresh", "demo"]) $(id).disabled = false;
+      $("connect").textContent = "DISCONNECT";
+      say($("lib-status"), "");
+      await list();
+    } catch (e) { say($("lib-status"), String(e.message || e).toUpperCase(), "bad"); }
+  }
+  async function list() {
+    const l = await link.files(), lay = await link.layout();
+    if (!l) { say($("lib-status"), "THE FM-1 DID NOT ANSWER", "bad"); return; }
+    const box = $("files");
+    box.replaceChildren();
+    const head = document.createElement("div");
+    head.className = "chip";
+    head.textContent = l.files.length + (l.files.length === 1 ? " FILE" : " FILES") + ", " + l.free + " KB FREE (" + l.most + " KB THE MOST IN ONE PIECE; MORE IS MADE BY MOVING FILES WHEN NEEDED)";
+    box.append(head);
+    l.files.forEach((f, k) => {
+      const row = document.createElement("div"), name = document.createElement("span");
+      row.className = "file";
+      name.className = "name"; name.textContent = f.name; name.style.borderLeft = "4px solid " + COLOURS[k % COLOURS.length]; name.style.paddingLeft = "6px";
+      const kind = Object.assign(document.createElement("span"), { className: "kind", textContent: ZX_KIND_NAME[f.kind] || "FILE" });
+      const size = Object.assign(document.createElement("span"), { className: "size", textContent: f.size.toLocaleString("en") + " B" });
+      const get = Object.assign(document.createElement("button"), { className: "small", textContent: "GET" });
+      const del = Object.assign(document.createElement("button"), { className: "small danger", textContent: "DELETE" });
+      get.addEventListener("click", () => run(async () => {
+        const d = await link.get(f, (n, all) => say($("lib-status"), "READING " + f.name + ": " + Math.round(n / all * 100) + "%"));
+        if (!d) { say($("lib-status"), "READING " + f.name + " FAILED", "bad"); return; }
+        const prn = f.kind === 8;               /* (a printout: as a picture, zxprn.js) */
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([prn ? zxPrnPng(d) : d], { type: prn ? "image/png" : "application/octet-stream" }));
+        a.download = prn ? f.name.replace(/\.prn$/i, "") + ".png" : f.name;
+        document.body.append(a); a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        say($("lib-status"), "GOT: " + f.name, "ok");
+      }));
+      del.addEventListener("click", () => run(async () => {
+        if (del.textContent !== "SURE?") {     /* (a second press within 3 s deletes) */
+          del.textContent = "SURE?";
+          setTimeout(() => { del.textContent = "DELETE"; }, 3000);
+          return;
+        }
+        say($("lib-status"), (await link.del(f)) ? "DELETED: " + f.name : "NOT DELETED: " + f.name, "ok");
+        await list();
+      }));
+      row.append(name, kind, size, get, del);
+      box.append(row);
+    });
+    const strip = $("blocks");
+    strip.replaceChildren();
+    if (lay) {                                    /* the flash's blocks: each file its colour, the settings grey */
+      const owner = new Array(lay.blocks).fill(-1);
+      lay.files.forEach((f, k) => { for (let b = f.first; b < f.first + f.blocks && b < lay.blocks; b++) owner[b] = f.kind === 3 ? -2 : k; });
+      owner.forEach((o, b) => {
+        if (b === 77) strip.append(Object.assign(document.createElement("i"), { className: "gap" }));
+        const cell = document.createElement("i");
+        if (o >= 0) cell.style.background = COLOURS[o % COLOURS.length];
+        else if (o === -2) cell.style.background = "#555";
+        strip.append(cell);
+      });
+      strip.hidden = false;
+      strip.title = "the library's 4 KB blocks: the first region (77), the second (26); each file in its colour";
+    }
+  }
+  async function run(fn) {                       /* one thing at a time */
+    if (busy || !link) return;
+    busy = true;
+    try { await fn(); } catch (e) { say($("lib-status"), String(e.message || e).toUpperCase(), "bad"); }
+    finally { busy = false; }
+  }
+  async function send(files) {
+    await run(async () => {
+      let n = 0;
+      const items = [];                          /* (a .zip: its tapes and snapshots) */
+      for (const file of files) {
+        const data = new Uint8Array(await file.arrayBuffer());
+        if (/\.zip$/i.test(file.name)) {
+          let inside = [];
+          try { inside = await zxUnzip(data); } catch (e) { say($("lib-status"), file.name + ": " + e.message, "warn"); continue; }
+          if (!inside.length) say($("lib-status"), file.name + ": NO TAPE, SNAPSHOT OR DISK IN IT", "warn");
+          items.push(...inside);
+        } else if (zxKindOf(file.name)) items.push({ name: file.name, data });
+        else say($("lib-status"), file.name + ": NOT A TAPE, SNAPSHOT, DISK OR MAP (.tap .tzx .sna .z80 .dsk .trd .scl .zxmap, or a .zip of them)", "warn");
+      }
+      for (const it of items) {
+        const r = await link.upload(zxKindOf(it.name), it.data, it.name, (k, all) => say($("lib-status"), "SENDING " + it.name + ": " + Math.round(k / all * 100) + "%"));
+        if (!r.ok) { say($("lib-status"), it.name + ": " + r.why, "bad"); await list(); return; }
+        n++;
+      }
+      if (n) say($("lib-status"), n === 1 ? "SENT: IN THE LIBRARY" : n + " FILES SENT: IN THE LIBRARY", "ok");
+      await list();
+    });
+  }
+  /* ADD THE DEMO TAPES: the page's own programs into the library (older copies of the same names deleted first; added
+     only: nothing put in, so AUTOLOAD or the TAPE overlay starts them) */
+  $("demo").hidden = !PROGS.length;
+  $("demo").addEventListener("click", () => run(async () => {
+    const l = await link.files();
+    if (!l) { say($("lib-status"), "THE FM-1 DID NOT ANSWER", "bad"); return; }
+    for (const p of PROGS)
+      for (const f of l.files.filter((f) => f.name.toUpperCase() === p.name.toUpperCase())) await link.del(f);
+    for (const p of PROGS) {
+      const data = Uint8Array.from(atob(p.data), (c) => c.charCodeAt(0));
+      const r = await link.upload(zxKindOf(p.name), data, p.name, (k, all) => say($("lib-status"), "SENDING " + p.name + ": " + Math.round(k / all * 100) + "%"), true);
+      if (!r.ok) { say($("lib-status"), p.name + ": " + r.why, "bad"); await list(); return; }
+    }
+    say($("lib-status"), "THE DEMO TAPES ARE IN THE LIBRARY: ZXFM-DEMO128 (128K: AUTOLOAD) AND PT/FM/ZX WITH ITS KEY MAP", "ok");
+    await list();
+  }));
+  $("connect").addEventListener("click", () => {      /* CONNECT, or DISCONNECT once connected */
+    if (busy) return;
+    if (link) { link.close(); link = null; libOff(); say($("lib-status"), "DISCONNECTED"); return; }
+    connect();
+  });
+  $("refresh").addEventListener("click", () => run(list));
+  $("add").addEventListener("click", () => $("pick").click());
+  $("pick").addEventListener("change", () => { const f = [...$("pick").files]; $("pick").value = ""; send(f); });
+  const drop = $("drop");
+  for (const ev of ["dragenter", "dragover"]) drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); });
+  for (const ev of ["dragleave", "drop"]) drop.addEventListener(ev, () => drop.classList.remove("over"));
+  drop.addEventListener("drop", (e) => { e.preventDefault(); if (!link) { say($("lib-status"), "CONNECT FIRST", "warn"); return; } send([...e.dataTransfer.files]); });
+  window.ZXFM_page = { connect, list, send, get link() { return link; } };   /* (the page's test drives it so) */
+})();
+</script>
+</body>
+</html>

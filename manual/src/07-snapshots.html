@@ -1,0 +1,50 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="snapshots" data-kind="screen">
+<h2>Snapshots</h2>
+<p class="lead">A snapshot is the whole machine at a moment. ZX/FM keeps eight a program, in its slots.</p>
+
+<section class="topic" id="snapshots-slots">
+<h3>The slots</h3>
+<p>The slots are files of the library named after the program: its tape's name (else its disk's, else the name of
+the snapshot you loaded), without the extension, and the slot's number: <code>THE_LAST 3.Z80</code>; with nothing in, <code>SLOT 1.Z80</code>. One slot is
+the current one (slot 1 at power-on).</p>
+<ul>
+<li><b>Tap <kbd>SAVE</kbd>:</b> the machine saved into the current slot (<samp class="msg">SAVED: name</samp>). The
+machine freezes at the press: the snapshot is the moment you pressed.</li>
+<li><b>Tap <kbd>ARP</kbd>:</b> the current slot loaded, the machine switching to its model if it must.</li>
+</ul>
+<p><b>A snapshot keeps the tape:</b> the tape that was in, and where it stood, come back with it. A game that loads its
+levels from the tape finds its next level; a load saved halfway goes on. On the +2A / +3 running a disk, the snapshot
+keeps the disk instead: loading it puts the disk back in the drive.</p>
+</section>
+
+<section class="topic" id="snapshots-overlay">
+<h3>The SNAPSHOT overlay</h3>
+<p>Hold <kbd>SAVE</kbd> or <kbd>ARP</kbd> half a second: the eight slots, each with its size, the picked one's screen
+beside them. <kbd>SELECT</kbd> picks a slot, <kbd>K4</kbd> switches SAVE INTO / LOAD FROM / DELETE, and <kbd>SAVE</kbd>,
+<kbd>ARP</kbd> or <kbd>EDIT</kbd> does it; the slot picked becomes the current one. <kbd>GLO</kbd> closes.</p>
+<p>GLO's SNAPSHOTS &gt; does the same from the menu: SAVE, LOAD, SLOT (the current one) and ALL SLOTS (the overlay).</p>
+<div class="figs"><figure data-shot="snapshots"><figcaption>SAVE held: the slots of ZXFM-DEMO</figcaption></figure></div>
+<table class="keys">
+<thead><tr><th>Key</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><kbd>SAVE</kbd></td><td>the machine saved into the current slot</td></tr>
+<tr><td><kbd>ARP</kbd></td><td>the current slot loaded</td></tr>
+<tr><td><kbd>SAVE</kbd> held</td><td>the overlay, to SAVE INTO a slot</td></tr>
+<tr><td><kbd>ARP</kbd> held</td><td>the overlay, to LOAD FROM a slot</td></tr>
+<tr><td><kbd>SELECT</kbd></td><td>in the overlay, a slot</td></tr>
+<tr><td><kbd>K4</kbd></td><td>in the overlay, SAVE INTO, LOAD FROM or DELETE</td></tr>
+<tr><td><kbd>SAVE</kbd>, <kbd>ARP</kbd>, <kbd>EDIT</kbd></td><td>in the overlay, done; the slot becomes the current one</td></tr>
+<tr><td><kbd>GLO</kbd></td><td>the overlay closed</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="topic" id="snapshots-files">
+<h3>Snapshot files</h3>
+<p>A <code>.sna</code> or <code>.z80</code> sent to the FM-1 is loaded at once and kept in the library; the machine
+follows it (a 128K snapshot switches to the 128K). GLO's FILES lists it: <kbd>EDIT</kbd> loads it again. The slots are
+<code>.z80</code> files: the install page's LIBRARY reads them back to the computer, for any emulator.</p>
+</section>
+</section>

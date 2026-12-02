@@ -1,0 +1,58 @@
+; PT/FM/ZX's test song (tests/zx/ptfmzx_host.c): every command, instrument loops, OFF, empty rows, the speed, the
+; noise, the envelope, the order's loop
+name TEST SONG
+speed 3
+order 0 1 2 1 loop 1
+
+instrument 1 PLUCK
+  F T - 0 0 0
+  D T - 0 0 0
+  B T - 0 12 0
+  loop
+  9 T - 0 0 2
+  8 T - 0 0 -2
+instrument 2 DRUM
+  F T N 1 12 0
+  C - N 4 0 0
+  8 - N 9 0 0
+  4 - N 15 0 0
+  0 - - 0 0 0
+instrument 3 PAD
+  4 T - 0 0 0
+  8 T - 0 0 0
+  C T - 0 0 0
+  F T - 0 -1 -100
+  loop
+  E T - 0 0 0
+  D T - 0 0 5
+instrument 5 BUZZ
+  F T - 0 0 0 B
+  F T - 0 0 0 B
+  loop
+  C T - 0 0 0 B
+instrument 4 HIGH
+  F T - 0 47 127
+  F T - 0 -48 -128
+
+pattern 0 rows 16
+  00  C-4 01 F . .. | C-2 02 . . .. | E-4 03 8 . ..
+  01  --- .. . . .. | --- .. . . .. | --- .. . 0 47
+  02  E-4 .. C . .. | C-2 02 . . .. | --- .. . 0 47
+  03  --- .. . 1 08 | --- .. . . .. | --- .. . . ..
+  04  G-4 .. . 2 10 | OFF .. . . .. | G-4 .. . 3 20
+  05  --- .. . . .. | --- .. . . .. | --- .. . 3 20
+  06  C-5 .. . 4 3F | C-3 02 . . .. | --- .. . 3 20
+  07  --- .. . 4 3F | --- .. . . .. | --- .. 3 . ..
+  08  --- .. . 4 8F | --- .. . . .. | C-8 04 . . ..
+  09  OFF .. . . .. | --- .. . . .. | C-1 .. . . ..
+  0A  --- .. . . .. | --- .. . . .. | B-8 .. F . ..
+  0F  A-3 01 . F 05 | --- .. . . .. | --- .. . . ..
+pattern 1 rows 8
+  00  C-3 03 F 9 04 | --- .. . 8 0E | C-4 01 . 8 08
+  02  --- .. . . .. | --- .. . . .. | E-4 .. . . ..
+  04  D-3 .. . 3 01 | --- .. . . .. | --- .. . 3 FF
+  06  --- 05 . . .. | C-2 05 . . .. | G-4 .. . . ..
+pattern 2 rows 4
+  00  C-4 01 F F 00 | --- .. . . .. | --- .. . . ..
+  01  --- .. . F 22 | --- .. . . .. | --- .. . . ..
+  03  OFF .. . . .. | OFF .. . . .. | OFF .. . . ..

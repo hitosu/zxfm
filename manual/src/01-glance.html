@@ -1,0 +1,40 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="glance" data-kind="basics">
+<h2>ZX/FM at a glance</h2>
+<p class="lead">What ZX/FM does, and what it needs.</p>
+
+<section class="topic" id="glance-what">
+<h3>What it does</h3>
+<ul>
+<li><b>Six machines:</b> the 16K, the 48K, the 128K, the +2, the +2A / +3 and the Pentagon 128, each with its own ROMs (yours: ZX/FM
+includes none, <a href="#install-roms">chapter 2</a>) and
+timing. A switch is a reset (<a href="#machines">chapter 11</a>).</li>
+<li><b>Sound:</b> the beeper, the AY sound chip of the 128K models or Yamaha's YM2149, TurboSound (a second chip), mono
+or stereo (ABC, ACB); the FM-1 is also a recording device for a computer over USB (<a href="#sound">chapter 10</a>).</li>
+<li><b>Tapes</b> (<code>.tap</code>, <code>.tzx</code>): loaded at once, or played as their real signal for the
+programs that load their own way; a tape can be recorded too (<a href="#tapes">chapter 6</a>).</li>
+<li><b>Snapshots</b> (<code>.sna</code>, <code>.z80</code>): eight slots a program, saved and loaded with a tap
+(<a href="#snapshots">chapter 7</a>).</li>
+<li><b>Disks:</b> +3 disks (<code>.dsk</code>), saved to as on a real +3, and the Pentagon's TR-DOS disks
+(<code>.trd</code>, <code>.scl</code>) (<a href="#machines-disks">chapter 11</a>).</li>
+<li><b>The keys:</b> the note keys are a game's keys, a joystick or the whole keyboard, page by page; key maps give
+any input any job, and macros type whole commands (<a href="#keys">chapter 8</a>).</li>
+<li><b>The library:</b> your tapes, snapshots, disks and key maps live in the FM-1's flash, sent from a computer,
+kept through power-off and installs (<a href="#library">chapter 12</a>).</li>
+</ul>
+</section>
+
+<section class="topic" id="glance-needs">
+<h3>What it needs</h3>
+<ul>
+<li>An M-VAVE FM-1.</li>
+<li>A computer with Chrome or Edge (they speak MIDI to the FM-1 over USB): to install ZX/FM and to send it programs.
+The FM-1 works on its own after that.</li>
+<li>Programs for the Spectrum, as <code>.tap</code>, <code>.tzx</code>, <code>.sna</code>, <code>.z80</code> or
+<code>.dsk</code>, <code>.trd</code> or <code>.scl</code> files (or a <code>.zip</code> of them).</li>
+</ul>
+<aside class="memo">The FM-1's speaker plays one channel only. ZX/FM sends the same sound to both at first (SOUND &gt;
+OUTPUT: MONO), so everything is heard on it. A cable in the output jack mutes the speaker.</aside>
+</section>
+</section>

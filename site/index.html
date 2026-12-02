@@ -1,0 +1,256 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<!-- ZX/FM's landing page, hitosu.github.io/zxfm/ (specs/site.md): site/assemble.sh puts it together with the pages it
+     links (@VERSION@ becomes fw/VERSION's). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZX/FM</title>
+<meta name="description" content="ZX/FM: a ZX Spectrum firmware for the M-VAVE FM-1, with a ROM of its own.">
+<link rel="canonical" href="https://hitosu.github.io/zxfm/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hitosu.github.io/zxfm/">
+<meta property="og:title" content="ZX/FM: a ZX Spectrum for the FM-1">
+<meta property="og:description" content="A firmware that turns the M-VAVE FM-1 into a ZX Spectrum: seven machines, the AY, tapes, disks and a ROM of its own.">
+<meta property="og:image" content="https://hitosu.github.io/zxfm/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Studio night, as PT/FM's landing: the FM-1 under one light on the right, the pitch in the dark beside it; below,
+   ZX/FM's real screens as small lit LCDs. Archivo (SIL OFL 1.1, fonts/Archivo-LICENSE.txt) in two widths, ZX/FM's
+   own 8 x 8 font for the logo and labels (site/tools/pixfont.py). */
+@font-face { font-family: "Archivo"; src: url(fonts/Archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "ZXFM Pixel"; src: url(fonts/zxfm-pixel.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "ZXFM Pixel Prop"; src: url(fonts/zxfm-pixel-prop.woff2) format("woff2"); font-display: block; }
+:root {
+    color-scheme: dark;
+    --ground: #0a0b0d;          /* the render's own backdrop */
+    --raised: #111317;
+    --line: #22252b;
+    --ink: #ecebe6;
+    --dim: #959ba6;
+    --led: #5dff7a;             /* PLAY's green LED */
+    --zr: #ff5f5f; --zy: #ffff5f; --zg: #5fff5f; --zc: #5fffff; --zw: #ffffff;   /* the logo: the Spectrum's bright red, yellow, green, cyan, white */
+    --wide: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --pixel: "ZXFM Pixel", ui-monospace, "DejaVu Sans Mono", monospace;
+    --gutter: max(16px, env(safe-area-inset-left, 0px));
+    --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+    --max: 1240px;
+}
+* { box-sizing: border-box; }
+html { background: var(--ground); }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.6 var(--wide); font-stretch: 100%; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { max-width: var(--max); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter-r); }
+.pix { font-family: "ZXFM Pixel Prop", var(--pixel); font-size: 16px; line-height: 1; letter-spacing: 0; text-transform: uppercase; }
+:focus-visible { outline: 2px solid var(--led); outline-offset: 3px; }
+
+/* ---- top bar */
+.top { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
+.top .home { color: var(--dim); text-decoration: none; font-family: var(--wide); text-transform: none; font-size: 14px; letter-spacing: .02em; }
+.top .home:hover { color: var(--ink); }
+.top nav { display: flex; align-items: center; gap: 18px; }
+.top nav > a { color: var(--dim); text-decoration: none; }
+.top nav > a:hover { color: var(--ink); }
+
+/* ---- Support: a quiet pill, a small card on tap (its options one list: another is one more <li>) */
+.support { position: relative; }
+.support summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 10px;
+    border: 1px solid var(--line); border-radius: 999px; color: var(--dim); font: 500 13px/1 var(--wide); letter-spacing: .02em; }
+.support summary::-webkit-details-marker { display: none; }
+.support summary:hover, .support[open] summary { color: var(--ink); border-color: #3a3e46; }
+.support svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+.support[open] svg { fill: var(--lred); stroke: var(--lred); }
+.support .card { position: absolute; right: 0; top: calc(100% + 10px); width: min(280px, calc(100vw - 32px)); padding: 16px; background: var(--raised);
+    border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 18px 40px rgba(0,0,0,.5); font-size: 14px; line-height: 1.45; color: var(--dim); }
+.support .card p { margin: 0 0 12px; }
+.support .card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.support .card a { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 7px; background: #181b20;
+    color: var(--ink); text-decoration: none; font-weight: 600; }
+.support .card a:hover { background: #1f232a; }
+
+/* ---- hero */
+.hero { position: relative; overflow: hidden; margin-top: -72px; }
+.hero picture img { display: block; width: 100%; height: auto; }
+.hero-copy { position: relative; z-index: 2; padding-block: 0 48px; }
+.kicker { color: var(--dim); }
+.logo { font-family: var(--pixel); font-size: 96px; line-height: 1; margin: 18px 0 14px; letter-spacing: 0; font-weight: 400; }
+.logo .z { color: var(--zr); } .logo .x { color: var(--zy); } .logo .s { color: var(--zg); } .logo .f { color: var(--zc); } .logo .m { color: var(--zw); }
+.stripes { display: flex; width: 160px; height: 10px; margin: 0 0 22px; }
+.stripes i { flex: 1; } .stripes i:nth-child(1) { background: #d70000; } .stripes i:nth-child(2) { background: #d7d700; }
+.stripes i:nth-child(3) { background: #00d700; } .stripes i:nth-child(4) { background: #00d7d7; }
+.sub { font: 650 15px/1.2 var(--wide); font-stretch: 125%; letter-spacing: .22em; text-transform: uppercase; margin: 0 0 22px; }
+.pitch { font-size: 20px; line-height: 1.5; max-width: 30ch; margin: 0 0 30px; color: #d8d7d2; text-wrap: pretty; }
+.cta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 420px; }
+.btn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 18px; border-radius: 8px; text-decoration: none;
+    font: 700 14px/1 var(--wide); font-stretch: 125%; letter-spacing: .14em; text-transform: uppercase; border: 1px solid #3a3e46; color: var(--ink);
+    transition: border-color .15s, background .15s; }
+.btn:hover { border-color: var(--ink); background: #15171b; }
+.btn.go { background: var(--led); border-color: var(--led); color: #04140a; box-shadow: 0 0 28px rgba(93,255,122,.28); }
+.btn.go:hover { background: #8dffa3; }
+.fine { margin-top: 18px; color: var(--dim); font-size: 16px; }
+
+@media (min-width: 900px) {
+    .hero { min-height: 640px; }
+    .hero picture { position: absolute; right: 0; top: 10px; width: 76%;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%), linear-gradient(to bottom, #000 72%, transparent);
+        -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 22%), linear-gradient(to bottom, #000 72%, transparent); mask-composite: intersect; }
+    .hero-copy { padding-top: 150px; padding-bottom: 90px; max-width: var(--max); margin: 0 auto; }
+    .hero-copy > * { max-width: 470px; }
+}
+@media (max-width: 899px) {
+    .hero { margin-top: -8px; }
+    .hero picture { display: block; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+    .hero picture img { width: 118%; margin-left: -9%; }
+    .logo { font-size: 64px; margin-top: 6px; }
+}
+
+/* ---- sections */
+section { padding-block: 72px; border-top: 1px solid var(--line); }
+h2 { font: 800 clamp(28px, 4vw, 44px)/1.08 var(--wide); font-stretch: 112%; letter-spacing: -.01em; margin: 0 0 18px; text-wrap: balance; }
+.label { color: var(--dim); margin-bottom: 14px; display: block; }
+.what { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
+.what p { margin: 0; max-width: 62ch; color: #cfcec9; }
+.specs { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.specs li { background: var(--ground); padding: 18px 16px; }
+.specs b { display: block; font: 400 32px/1 var(--pixel); color: var(--ink); margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.specs span { font-size: 13px; color: var(--dim); letter-spacing: .02em; }
+@media (min-width: 900px) { .what { grid-template-columns: 5fr 7fr; gap: 64px; } }
+
+.features { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 40px 28px; margin-top: 36px; }
+.feat { display: grid; gap: 14px; align-content: start; }
+.lcd { position: relative; aspect-ratio: 1; max-width: 100%; border-radius: 10px; padding: 14px; border: 1px solid #1e2126;
+    background: linear-gradient(160deg, #15171b, #07080a 60%); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+.lcd img { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 2px; box-shadow: 0 0 34px rgba(120,160,255,.08); }
+.feat h3 { font: 750 18px/1.2 var(--wide); font-stretch: 112%; margin: 4px 0 0; }
+.feat p { margin: 0; color: #b9bcc3; font-size: 15.5px; line-height: 1.55; }
+.feat p a { color: var(--ink); text-underline-offset: 3px; }
+
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 36px; }
+.tool { display: grid; grid-template-rows: auto 1fr auto; gap: 12px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); }
+.tool.main { border-color: rgba(93,255,122,.45); box-shadow: 0 0 0 1px rgba(93,255,122,.12), 0 20px 50px rgba(93,255,122,.05); }
+.tool h3 { margin: 0; font: 800 20px/1 var(--wide); font-stretch: 125%; letter-spacing: .1em; }
+.tool p { margin: 0; color: #c2c4c9; font-size: 15.5px; }
+.tool small { display: block; margin-top: 8px; color: var(--dim); font-size: 13.5px; }
+.tool .btn { min-height: 46px; font-stretch: 100%; letter-spacing: .08em; }
+
+footer { border-top: 1px solid var(--line); padding-block: 36px 48px; color: var(--dim); font-size: 14px; }
+footer .row { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a { color: var(--ink); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer p { margin: 18px 0 0; max-width: 70ch; }
+@media (prefers-reduced-motion: no-preference) {
+    .hero picture { animation: rise 1.2s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+}
+</style>
+</head>
+<body>
+<div class="wrap top">
+  <a class="home" href="/">&larr; hitosu</a>
+  <nav>
+    <a class="pix" href="https://github.com/hitosu/zxfm">GitHub</a>
+    <details class="support" id="support">
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Support</summary>
+      <div class="card">
+        <p>If you'd like to support ZX/FM:</p>
+        <ul><li><a href="https://github.com/sponsors/hitosu">GitHub Sponsors <span aria-hidden="true">&rarr;</span></a></li></ul>
+      </div>
+    </details>
+  </nav>
+</div>
+
+<header class="hero">
+  <picture>
+    <source media="(max-width: 899px)" srcset="img/hero-phone.webp">
+    <img src="img/hero.webp" width="2400" height="1350" alt="An FM-1 running ZX/FM, its demo's logo on the screen and the PLAY light on">
+  </picture>
+  <div class="hero-copy wrap">
+    <span class="kicker pix">Firmware for the M-VAVE FM-1</span>
+    <h1 class="logo" aria-label="ZX/FM"><span class="z">Z</span><span class="x">X</span><span class="s">/</span><span class="f">F</span><span class="m">M</span></h1>
+    <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="sub">A ZX Spectrum for the FM-1</p>
+    <p class="pitch">ZX/FM turns the FM-1 into a ZX Spectrum: seven machines, the AY sound chip, tapes, disks and snapshots, and a ROM of its own, written from scratch.</p>
+    <div class="cta">
+      <a class="btn go" href="install/">Install</a>
+      <a class="btn" href="emulator/">Emulator</a>
+      <a class="btn" href="manual/">Manual</a>
+      <a class="btn" href="interface/">Interface</a>
+    </div>
+    <div class="fine pix">Free &middot; GPL-3.0 &middot; Version @VERSION@</div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="label pix">What it is</span>
+    <div class="what">
+      <h2>The Spectrum, on a synth in your pocket.</h2>
+      <p>ZX/FM is a ZX Spectrum emulator written from scratch for the FM-1: its Z80, its screen and its sound, and its own ROM, so it runs without the original ones. Games, demos and BASIC run on the FM-1's screen and speaker, the note keys are the Spectrum's keyboard and joystick, and everything you load stays in the FM-1's library.</p>
+    </div>
+    <ul class="specs">
+      <li><b>7</b><span>Spectrum models</span></li>
+      <li><b>2&times;AY</b><span>TurboSound: six channels</span></li>
+      <li><b>0</b><span>bytes of the original ROMs needed</span></li>
+      <li><b>412K</b><span>library on the FM-1</span></li>
+      <li><b>8</b><span>snapshot slots a program</span></li>
+      <li><b>USB</b><span>MIDI and audio, one cable</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="label pix">Features</span>
+    <h2>Everything happens on the FM-1.</h2>
+    <div class="features">
+      <article class="feat"><div class="lcd"><img src="screens/menu.png" width="240" height="240" alt="GLO's menu" loading="lazy"></div><h3>One button for everything</h3><p>GLO opens the menu: files, tapes, disks, snapshots, machines, keys, sound and screen. The machine stands still while it is open.</p></article>
+      <article class="feat"><div class="lcd"><img src="screens/basic-run.png" width="240" height="240" alt="48 BASIC on ZX/FM's own ROM: a program run" loading="lazy"></div><h3>Its own ROM</h3><p>48 BASIC and the 128's, TR-DOS and +3DOS, written from scratch: ZX/FM runs with no byte of the original ROMs. Have your own? Send them, and pick them in the menu.</p></article>
+      <article class="feat"><div class="lcd"><img src="screens/menu-machine.png" width="240" height="240" alt="GLO's MACHINE page: every model on ZX/FM's own ROM" loading="lazy"></div><h3>Seven Spectrums</h3><p>The 16K, the 48K, the 128K, the +2, the +2A, the +3 and the Pentagon 128, each at its own speed, switched in GLO's menu.</p></article>
+      <article class="feat"><div class="lcd"><img src="screens/boot-128k.png" width="240" height="240" alt="The 128K's menu" loading="lazy"></div><h3>The 128K, all of it</h3><p>Its menu, 128 BASIC with PLAY and the RAM disk, paged memory and the second screen: demos and games written for the 128 run as they should.</p></article>
+      <article class="feat"><div class="lcd"><img src="screens/demo-plasma.png" width="240" height="240" alt="ZX/FM's demo: a plasma with a caption about the AY" loading="lazy"></div><h3>The AY on the second core</h3><p>The AY (or a YM2149) runs on the FM-1's second core; TurboSound gives two of them, six channels. The beeper too, in stereo ABC or mono for the speaker, and over USB audio.</p></article>
+      <article class="feat"><div class="lcd"><img src="screens/tape-overlay.png" width="240" height="240" alt="The TAPE overlay: a tape's blocks" loading="lazy"></div><h3>Tapes</h3><p>.tap and .tzx, loaded at once or at their own speed with their sound. Any block of any tape in the library, and REC saves onto a new tape.</p></article>
+      <article class="feat"><div class="lcd"><img src="screens/snapshots.png" width="240" height="240" alt="SAVE's snapshot slots" loading="lazy"></div><h3>Snapshots</h3><p>.z80 and .sna in; eight slots a program on SAVE and ARP, kept on the FM-1, and a .z80 out to the computer.</p></article>
+      <article class="feat"><div class="lcd"><img src="screens/keys-game.png" width="240" height="240" alt="The GAME page on the note keys" loading="lazy"></div><h3>Keys that play games</h3><p>QAOP, the cursor keys and the action keys on the FM-1's note keys, and the keyboard's four rows for BASIC. PRESETS turns the pages; the keys' picture shows each one.</p></article>
+      <article class="feat"><div class="lcd"><img src="screens/keys-joystick.png" width="240" height="240" alt="The JOYSTICK page on the note keys" loading="lazy"></div><h3>A joystick on the keys</h3><p>Kempston, Sinclair 1 and 2, cursor or QAOP, picked in the menu; the Kempston and AMX mice on the knobs.</p></article>
+      <article class="feat"><div class="lcd"><img src="screens/maps.png" width="240" height="240" alt="MAPS: PT/FM/ZX's own map" loading="lazy"></div><h3>Your keys, your way</h3><p>Every key, button and knob mappable as text: taps, holds, combos, layers, pages, macros. A map for each program, in use while its tape is in.</p></article>
+      <article class="feat"><div class="lcd"><img src="screens/ptfmzx.png" width="240" height="240" alt="PT/FM/ZX playing the demo's song" loading="lazy"></div><h3>PT/FM/ZX</h3><p>An AY tracker for the 128K, made for ZX/FM: arpeggios, buzz bass, six tracks on TurboSound, songs saved on tape.</p></article>
+      <article class="feat"><div class="lcd"><img src="screens/demo-3d.png" width="240" height="240" alt="ZX/FM's demo: a cube drawn by the Z80" loading="lazy"></div><h3>A demo of its own</h3><p>ZX/FM's own 128K demo, its music made with PT/FM/ZX. The install page adds it and PT/FM/ZX to the FM-1 with one button.</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="label pix">Get started</span>
+    <h2>Install it, try it, read it, work it.</h2>
+    <div class="tools">
+      <div class="tool main"><h3>Install</h3><p>Install ZX/FM over USB from this site, then add its demo and PT/FM/ZX to the FM-1 with one button. The FM-1's update mode stays, and so does the way back to another firmware.<small>Chrome or Edge on a computer.</small></p><a class="btn go" href="install/">Install ZX/FM</a></div>
+      <div class="tool"><h3>Emulator</h3><p>The real ZX/FM firmware running in your browser on a virtual FM-1, with sound. Drop a tape on it and try it before you install.</p><a class="btn" href="emulator/">Open the emulator</a></div>
+      <div class="tool"><h3>Manual</h3><p>Every menu, key map and message, on the web or as a PDF to print.</p><a class="btn" href="manual/">Read the manual</a></div>
+      <div class="tool"><h3>Interface</h3><p>Work a real FM-1 from the computer: its files, a snapshot of its machine, a picture of its screen, and your keyboard as the Spectrum's.<small>Chrome or Edge on a computer.</small></p><a class="btn" href="interface/">Open the interface</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span class="pix">ZX/FM by hitosu</span>
+      <nav><a href="https://github.com/hitosu/zxfm">GitHub</a><a href="https://github.com/hitosu/zxfm/blob/main/LICENSE">GPL-3.0</a><a href="/">hitosu</a></nav>
+    </div>
+    <p>ZX/FM is free software. Custom firmware is installed at your own risk. No ROM of the original machines is included: ZX/FM's own runs without one. ZX/FM is not affiliated with M-VAVE or with the owners of the ZX Spectrum; M-VAVE, FM-1 and ZX Spectrum are trademarks of their owners.</p>
+  </div>
+</footer>
+<script>
+/* Support's card closes on a click elsewhere or Escape */
+(() => {
+    const s = document.getElementById("support");
+    document.addEventListener("click", e => { if (s.open && !s.contains(e.target)) s.open = false; });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && s.open) { s.open = false; s.querySelector("summary").focus(); } });
+})();
+</script>
+</body>
+</html>

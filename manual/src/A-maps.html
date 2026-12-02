@@ -1,0 +1,225 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="maps-ref" data-kind="appendix">
+<h2>Key maps: the text</h2>
+<p class="lead">Everything a <code>.zxmap</code> file can say. A map is plain text: a line a thing, words split by
+spaces, <code>"..."</code> one word, a line starting with <code>#</code> a comment, any case.</p>
+
+<section class="topic" id="maps-ref-lines">
+<h3>The lines</h3>
+<table>
+<thead><tr><th>Line</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>MAP name</code></td><td>a map begins (23 characters at most); its lines follow</td></tr>
+<tr><td><code>PARENT name</code></td><td>every input this map does not name comes from that map (and its parents); a map
+to be used needs pages, its own or a parent's: <code>PARENT BASE</code> gives BASE's</td></tr>
+<tr><td><code>TITLE text</code></td><td>the keys' picture's title on this page</td></tr>
+<tr><td><code>PAGES name ...</code></td><td>the note keys' pages, turned by PAGE+ / PAGE- (8 at most)</td></tr>
+<tr><td><code>input [kind] action ...</code></td><td>what an input does</td></tr>
+<tr><td><code>MACRO name</code></td><td>a macro begins; its steps follow (<a href="#maps-ref-macros">below</a>)</td></tr>
+</tbody>
+</table>
+<p><b>Inputs:</b> the note keys <code>01</code>-<code>27</code> (or F3, F#3 ... G5); the buttons <code>OCT- OCT+ FX SEL
+ENV LFO EDIT HOME SAVE ARP SEQ PLAY REC</code> (GLO is always the menu); the knobs <code>SELECT ALG K1 K2 K3 K4
+PRESETS</code>; two keys or buttons joined by <code>+</code> for a combination.</p>
+</section>
+
+<section class="topic" id="maps-ref-kinds">
+<h3>Kinds</h3>
+<table>
+<thead><tr><th>Line</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>01 KEY Q</code></td><td>PRESS (the kind when none is written): held while held; a function at the press.
+<code>PRESS a HOLD b</code> adds b at 0.5 s; <code>LONG c</code> at 2 s</td></tr>
+<tr><td><code>SAVE TAP a HOLD b LONG c DOUBLE d</code></td><td>let go before 0.5 s: a; held: b; 2 s: c; two taps:
+d. Any part may be left out: <code>HOME LONG RESET</code></td></tr>
+<tr><td><code>02 TOGGLE KEY Y</code></td><td>a press latches it, the next lets it go</td></tr>
+<tr><td><code>03 REPEAT 10 KEMPSTON FIRE</code></td><td>autofire: pressed and let go 1-50 times a second while
+held</td></tr>
+<tr><td><code>K1 KNOB JOY LEFT JOY RIGHT</code></td><td>a knob's left and right turns; with keys or a joystick
+<code>PULSE ms</code> (each click holds it, 100 ms), <code>LEVER</code> (a click away holds it, a click back lets it go),
+<code>MOTION ms</code> (held while turning) or <code>STEP</code> (each click a press of its own, as a cursor wants:
+40 ms down, 100 ms up, the clicks waiting their turn). <code>STEP REPEAT n</code>: from the n-th quick click in a
+row (each within 0.15 s of the last) the key is held instead, so the Spectrum repeats it, till 0.15 s after the last
+click</td></tr>
+<tr><td><code>K1 MOUSE X 2</code></td><td>the knob moves a Kempston mouse (X or Y; a step of 1-64 a click, either
+sign); <code>MOUSE LEFT</code>, <code>MOUSE RIGHT</code> are its buttons. Art programs that take a mouse find one while
+such a map is in use</td></tr>
+<tr><td><code>MOUSE AMX</code></td><td>a line of its own: this map's mouse (and its children's) is an AMX mouse instead, for
+AMX Art and the programs made with AMX Control; <code>MOUSE LEFT</code> is its EXECUTE, <code>MOUSE MIDDLE</code> its MOVE,
+<code>MOUSE RIGHT</code> its CANCEL</td></tr>
+<tr><td><code>05+07 COMBO KEY BREAK</code></td><td>both within 50 ms: this; each alone does its own</td></tr>
+<tr><td><code>09 DUAL KEY ENTER KEY CAPS</code></td><td>a tap: the first; held with another key: the second</td></tr>
+<tr><td><code>16 ONESHOT KEY SYM</code></td><td>that key goes with the next key pressed</td></tr>
+<tr><td><code>01 NONE</code></td><td>nothing (the parent's line taken away)</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="topic" id="maps-ref-actions">
+<h3>Actions</h3>
+<table>
+<thead><tr><th>Action</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>KEY k</code>, <code>KEY CAPS+5</code></td><td>the Spectrum's keys, three at most: A-Z, 0-9, ENTER, SPACE,
+CAPS, SYM; and LEFT, DOWN, UP, RIGHT, DELETE, BREAK, EDIT, CAPSLOCK, TRUEVIDEO, INVVIDEO, GRAPH, EXTEND (CAPS SHIFT
+with their key)</td></tr>
+<tr><td><code>JOY d</code></td><td>the joystick KEYS &gt; JOYSTICK names; d is LEFT, RIGHT, UP, DOWN or FIRE</td></tr>
+<tr><td><code>KEMPSTON d</code>, <code>SINCLAIR1 d</code>, <code>SINCLAIR2 d</code>, <code>CURSOR d</code>,
+<code>QAOP d</code></td><td>that joystick</td></tr>
+<tr><td><code>PAGE name</code>, <code>PAGE+</code>, <code>PAGE-</code></td><td>the note keys' page</td></tr>
+<tr><td><code>LAYER name</code></td><td>that map over the rest while held (latched with TOGGLE)</td></tr>
+<tr><td><code>MACRO name</code></td><td>run a macro (pressed again while it runs, it stops); with REPEAT, again and again
+while held</td></tr>
+<tr><td>a function</td><td><code>MENU</code>, <code>TAPE</code> (the TAPE overlay), <code>REC</code>, <code>FAST</code>
+(as fast as the machine goes, silent, till the next), <code>SAVE</code>, <code>LOAD</code> (the current slot),
+<code>SAVE-SLOTS</code>, <code>LOAD-SLOTS</code> (the SNAPSHOT overlay), <code>SLOT+</code>, <code>SLOT-</code>,
+<code>PAUSE</code>, <code>RESET</code>, <code>NMI</code>, <code>MUTE</code>, <code>AUTOLOAD</code>, <code>PAN-</code>, <code>PAN+</code> (CROP's and ZOOM's pan)</td></tr>
+</tbody>
+</table>
+<p>Which line an input takes: the layers held first, then the map in use and its parents up to the one with the pages,
+then the page now, then the rest. A program's own map is the map in use while its tape is in.</p>
+</section>
+
+<section class="topic" id="maps-ref-macros">
+<h3>Macros</h3>
+<table>
+<thead><tr><th>Step</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>TYPE text</code></td><td>typed as the machine's editor wants it (the 48K's keywords by its mode); the rest
+of the line as written, quotes too</td></tr>
+<tr><td><code>KEY k [frames]</code></td><td>held 2 frames (or those given), then 2 let go</td></tr>
+<tr><td><code>WAIT frames</code></td><td>50 frames a second</td></tr>
+<tr><td><code>KEMPSTON UP [frames]</code> ...</td><td>a joystick's direction held</td></tr>
+<tr><td>a function, a page</td><td>done at once</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="topic" id="maps-ref-base">
+<h3>BASE</h3>
+<pre>MAP BASE
+# the buttons and the knobs everywhere; the note keys by page
+PAGES GAME JOYSTICK ROWS1 ROWS2 ROWS3 ROWS4
+PRESETS KNOB PAGE- PAGE+
+ALG     KNOB PAN- PAN+
+SELECT  KNOB KEY UP KEY DOWN STEP REPEAT 3
+K3      KNOB KEY LEFT KEY RIGHT STEP REPEAT 3
+K4      KNOB KEY UP KEY DOWN STEP REPEAT 3
+SAVE    TAP SAVE  HOLD SAVE-SLOTS
+ARP     TAP LOAD  HOLD LOAD-SLOTS
+SEL     KEY ENTER
+OCT+    KEY ENTER
+OCT-    KEY BREAK
+PLAY    PRESS TAPE
+REC     PRESS REC
+HOME    LONG RESET
+
+MAP GAME
+# QAOP for the right hand, the cursor keys in the middle, the usual action keys for the left
+01 KEY SPACE
+02 KEY M
+03 KEY Z
+04 KEY X
+06 KEY SYM
+08 KEY LEFT
+10 KEY LEFT
+11 KEY UP
+12 KEY DOWN
+13 KEY RIGHT
+15 KEY RIGHT
+20 KEY O
+22 KEY O
+23 KEY Q
+24 KEY A
+25 KEY P
+26 KEY ENTER
+27 KEY P
+
+MAP JOYSTICK
+# GAME's places: the directions where QAOP are, fire on every key GAME uses left of them
+01 JOY FIRE
+02 JOY FIRE
+03 JOY FIRE
+04 JOY FIRE
+06 JOY FIRE
+08 JOY FIRE
+10 JOY FIRE
+11 JOY FIRE
+12 JOY FIRE
+13 JOY FIRE
+15 JOY FIRE
+20 JOY LEFT
+22 JOY LEFT
+23 JOY UP
+24 JOY DOWN
+25 JOY RIGHT
+26 KEY ENTER
+27 JOY RIGHT
+
+MAP ROWS
+# the keyboard's rows on the ten lowest white keys, a row a page; the black and the upper keys the same on each
+02 KEY CAPS
+04 KEY SYM
+19 KEY ENTER
+20 KEY SPACE
+22 KEY DELETE
+24 KEY BREAK
+
+MAP ROWS1
+PARENT ROWS
+TITLE KEYS: 1 2 3 4 5 6 7 8 9 0
+01 KEY 1
+03 KEY 2
+05 KEY 3
+07 KEY 4
+08 KEY 5
+10 KEY 6
+12 KEY 7
+13 KEY 8
+15 KEY 9
+17 KEY 0
+
+MAP ROWS2
+PARENT ROWS
+TITLE KEYS: Q W E R T Y U I O P
+01 KEY Q
+03 KEY W
+05 KEY E
+07 KEY R
+08 KEY T
+10 KEY Y
+12 KEY U
+13 KEY I
+15 KEY O
+17 KEY P
+
+MAP ROWS3
+PARENT ROWS
+TITLE KEYS: A S D F G H J K L ENT
+01 KEY A
+03 KEY S
+05 KEY D
+07 KEY F
+08 KEY G
+10 KEY H
+12 KEY J
+13 KEY K
+15 KEY L
+17 KEY ENTER
+
+MAP ROWS4
+PARENT ROWS
+TITLE KEYS: CS Z X C V B N M SS SP
+01 KEY CAPS
+03 KEY Z
+05 KEY X
+07 KEY C
+08 KEY V
+10 KEY B
+12 KEY N
+13 KEY M
+15 KEY SYM
+17 KEY SPACE</pre>
+</section>
+</section>

@@ -1,0 +1,97 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="keys" data-kind="screen">
+<h2>Keys, joysticks and key maps</h2>
+<p class="lead">The note keys are the Spectrum's keys or a joystick, page by page. A key map says what every input
+does; BASE, built in, is what this manual describes elsewhere.</p>
+
+<section class="topic" id="keys-pages">
+<h3>The note keys' pages</h3>
+<p><kbd>PRESETS</kbd> turns the pages: <b>GAME</b> (at power-on), <b>JOYSTICK</b>, then the keyboard's four rows. A page
+change shows the keys' picture until you press a key or a button or turn a knob: each key with what it now is (CS CAPS SHIFT, SS
+SYMBOL SHIFT, EN ENTER, SP SPACE, DL DELETE, BK BREAK; <code>&lt; v ^ &gt;</code> a direction, F fire).</p>
+<div class="figs"><figure data-shot="keys-game"><figcaption>GAME</figcaption></figure>
+<figure data-shot="keys-joystick"><figcaption>JOYSTICK (here a Kempston)</figcaption></figure>
+<figure data-shot="keys-rows1"><figcaption>The first of the keyboard's rows</figcaption></figure></div>
+<table>
+<thead><tr><th>Page</th><th>The keys</th></tr></thead>
+<tbody>
+<tr><td>GAME</td><td><kbd class="n">01</kbd> SPACE, <kbd class="n">02</kbd> M, <kbd class="n">03</kbd> Z,
+<kbd class="n">04</kbd> X, <kbd class="n">06</kbd> SYMBOL SHIFT; the cursor keys: <kbd class="n">08</kbd> and
+<kbd class="n">10</kbd> left, <kbd class="n">11</kbd> up, <kbd class="n">12</kbd> down, <kbd class="n">13</kbd> and
+<kbd class="n">15</kbd> right; <kbd class="n">20</kbd> and <kbd class="n">22</kbd> O, <kbd class="n">23</kbd> Q,
+<kbd class="n">24</kbd> A, <kbd class="n">25</kbd> and <kbd class="n">27</kbd> P, <kbd class="n">26</kbd> ENTER</td></tr>
+<tr><td>JOYSTICK</td><td>GAME's places: the directions where QAOP are (<kbd class="n">20</kbd>, <kbd class="n">22</kbd>
+left; <kbd class="n">23</kbd> up; <kbd class="n">24</kbd> down; <kbd class="n">25</kbd>, <kbd class="n">27</kbd>
+right), fire on every key GAME uses left of them, ENTER on <kbd class="n">26</kbd></td></tr>
+<tr><td>the rows</td><td>the ten lowest white keys a row of the keyboard: 1-0, Q-P, A-ENTER, CAPS SHIFT-SPACE; on
+every row page <kbd class="n">02</kbd> CAPS SHIFT, <kbd class="n">04</kbd> SYMBOL SHIFT, <kbd class="n">19</kbd> ENTER,
+<kbd class="n">20</kbd> SPACE, <kbd class="n">22</kbd> DELETE, <kbd class="n">24</kbd> BREAK</td></tr>
+</tbody>
+</table>
+<p>KEYS &gt; <b>JOYSTICK</b> says which joystick the JOYSTICK page is: KEMPSTON (the default), SINCLAIR 1 (6-0),
+SINCLAIR 2 (1-5), CURSOR (5-8, 0) or QAOP SPACE. Pick the one the game asks for.</p>
+</section>
+
+<section class="topic" id="keys-maps">
+<h3>Key maps</h3>
+<p>A key map is a text file, <code>.zxmap</code>: each line an input and what it does. Send one to the FM-1 like a
+tape: it is in use at once (<samp class="msg">MAP: NAME</samp>), and KEYS &gt; <b>MAP</b> lists BASE and the
+library's maps: <kbd>EDIT</kbd> puts the one picked in use; the choice is kept. A map usually takes everything from BASE and changes a few lines:</p>
+<pre>MAP KNIGHT LORE
+PARENT BASE
+20 KEMPSTON LEFT
+22 KEMPSTON LEFT
+25 KEMPSTON RIGHT
+27 KEMPSTON RIGHT
+23 KEMPSTON UP
+24 KEMPSTON DOWN
+01 KEMPSTON FIRE</pre>
+<p><b>A program's own map:</b> a map named as the program (its tape's or snapshot's name without the extension) is in use
+by itself while that program is in, and the map chosen comes back when it goes out. <a href="#maps-ref">Appendix A</a> has the
+whole text: taps and holds, toggles, autofire, knobs as joysticks or a mouse, combinations, layers, macros.</p>
+</section>
+
+<section class="topic" id="keys-macros">
+<h3>Macros</h3>
+<p>A macro is a list of steps a key runs: text typed, keys pressed, waits, a joystick, ZX/FM's functions. One key can
+load a tape, type a cheat or start a demo:</p>
+<pre>MACRO LOAD TAPE
+  TYPE LOAD ""
+  KEY ENTER
+MAP MINE
+PARENT BASE
+OCT+ MACRO "LOAD TAPE"</pre>
+</section>
+
+<section class="topic" id="keys-macros-recorded">
+<h3>Recording a macro on the FM-1</h3>
+<p>GLO's KEYS &gt; MACROS &gt; <b>RECORD</b>: the menu closes and everything you type on the Spectrum's keys (through the
+note keys, the knobs, the computer) is recorded with its pauses, <samp class="msg">RECORDING MACRO 1: GLO STOPS</samp>
+showing meanwhile. <kbd>GLO</kbd> stops it; then press the note key or button the macro should be on
+(<samp class="msg">MACRO 1 ON 05</samp>), or <kbd>GLO</kbd> again for none. Your macros are kept in the library as
+<code>MY MACROS.ZXMAP</code>, a map like any other (its text editable on the computer), and giving one a key puts that
+map in use. KEYS &gt; MACROS lists them with the key each is on: <kbd>EDIT</kbd> plays one; <kbd>REC</kbd> opens PLAY,
+GIVE IT A KEY and DELETE.</p>
+</section>
+
+<section class="topic" id="keys-maps-screen">
+<h3>The MAPS screen</h3>
+<p>Hold <kbd>GLO</kbd> (or KEYS &gt; MAPS): the map in use and its parents, the page, the note keys as the page makes
+them, and every input that does something with its line, coloured by where it comes from: red a map of yours,
+blue the page's, black BASE's. <kbd>SELECT</kbd> picks one (its whole line below), <kbd>ALGORITHM</kbd> turns the page,
+<kbd>GLO</kbd> closes.</p>
+<table class="keys">
+<thead><tr><th>Key</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><kbd>GLO</kbd> held</td><td>the MAPS screen</td></tr>
+<tr><td><kbd>SELECT</kbd></td><td>an input picked: its whole line below</td></tr>
+<tr><td><kbd>ALGORITHM</kbd></td><td>the next page</td></tr>
+<tr><td><kbd>GLO</kbd></td><td>closed</td></tr>
+<tr><td><kbd>PRESETS</kbd></td><td>(outside the MAPS screen) the note keys' next page</td></tr>
+</tbody>
+</table>
+<div class="figs"><figure data-shot="maps"><figcaption>The MAPS screen</figcaption></figure>
+<figure data-shot="menu-keys"><figcaption>KEYS: the map, the joystick</figcaption></figure></div>
+</section>
+</section>

@@ -1,0 +1,47 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="install" data-kind="basics">
+<h2>Installing ZX/FM</h2>
+<p class="lead">ZX/FM is installed from a web page, over the FM-1's USB cable. Your library on the FM-1 stays as it
+is.</p>
+
+<section class="topic" id="install-page">
+<h3>The install page</h3>
+<ol class="steps">
+<li>Connect the FM-1 to the computer with its USB cable and switch it on.</li>
+<li>Open the install page in Chrome or Edge, and allow it to use MIDI devices when it asks.</li>
+<li>Press <b>INSTALL</b>. The page shows each step: the FM-1 restarts into its update mode, the firmware is written
+(about a minute), and the FM-1 restarts with ZX/FM.</li>
+</ol>
+<aside class="note">Keep the cable in until the page says the install is done. An install cut short leaves the FM-1 in
+its update mode; start the install again from the page.</aside>
+<p>The same page's <b>LIBRARY</b> sends programs to the FM-1 and lists what it holds (<a href="#library-page">chapter
+12</a>).</p>
+</section>
+
+<section class="topic" id="install-roms">
+<h3>The Spectrum's ROMs</h3>
+<p>Every Spectrum ran its own system software, its ROMs: BASIC, the tape loader, the 128's menu, +3DOS. They are
+Amstrad's, and <b>ZX/FM does not include them</b>. Until you send yours, every machine runs <b>ZX/FM's own ROM</b>,
+written from scratch for ZX/FM: its own BASIC and the system routines programs call, enough for most tapes
+(<a href="#machines-own-rom">chapter 11</a>). For everything a Spectrum ran, send the originals: most Spectrum emulators
+come with them, as files of 16 KB.</p>
+<ol class="steps">
+<li>Open the install page's <b>LIBRARY</b> and add the <code>.rom</code> files: the 48K's; the 128K's two (the Pentagon
+uses them too); the +2's two; the +2A / +3's four. A file may hold several in a row (a 32 KB 128K, a 64 KB +3).</li>
+<li>The FM-1 takes each part it knows (<samp class="msg">ROM IN: name</samp>) and refuses a file with none
+(<samp class="msg">NOT A SPECTRUM ROM ZX/FM KNOWS</samp>). The machine running goes on (<samp class="msg">ROMS IN: RESET
+STARTS ON THEM</samp>); a reset, or the machine picked in GLO's MACHINE list, starts it on them.</li>
+</ol>
+<div class="figs"><figure data-shot="own-rom"><figcaption>No ROM sent yet: ZX/FM's own</figcaption></figure></div>
+<p>The ROMs stay in the library like any file (FILES lists them); a machine without its ROMs is marked
+<b>ZX/FM ROM</b> in GLO's MACHINE list. The emulator page takes the same files, dropped on it once.</p>
+</section>
+
+<section class="topic" id="install-update">
+<h3>Update mode</h3>
+<p>Hold <kbd>OCT-</kbd> while switching the FM-1 on: it starts in its update mode, before any firmware runs, and an
+install page can write a firmware. This always works, whatever the firmware does; it is the way back if something
+goes wrong, and the way to another firmware: use that firmware's own install page.</p>
+</section>
+</section>

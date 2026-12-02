@@ -1,0 +1,109 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="machines" data-kind="screen">
+<h2>Machines and disks</h2>
+<p class="lead">GLO's MACHINE &gt; lists the Spectrums: <kbd>EDIT</kbd> on one starts it (a reset). A snapshot or a disk switches by itself to the
+machine it needs.</p>
+
+<section class="topic" id="machines-list">
+<h3>The machines</h3>
+<table>
+<thead><tr><th>MACHINE</th><th></th></tr></thead>
+<tbody>
+<tr><td><b>16K</b></td><td>the 1982 Spectrum with 16 KB of memory (about 9 KB of it free for a program, the screen
+taking the rest): the 48K's ROM, for the games made to fit it</td></tr>
+<tr><td><b>48K</b></td><td>the 1982 Spectrum: 48 BASIC, the beeper (the default)</td></tr>
+<tr><td><b>128K</b></td><td>the 1985 Spectrum 128: its menu, 128 BASIC, the AY, 128 KB of memory</td></tr>
+<tr><td><b>+2</b></td><td>the grey +2: the 128K with its own ROMs and the built-in tape recorder</td></tr>
+<tr><td><b>PENTAGON</b></td><td>the Pentagon 128, the Russian clone many demos were made for: its own timing (no
+contended memory, a longer frame), the AY at 1.75 MHz</td></tr>
+<tr><td><b>+2A/+3</b></td><td>the Amstrad +2A and +3: four ROMs, the special paging modes, and the +3's disk drive
+when a disk is in</td></tr>
+</tbody>
+</table>
+<p>The picture's title in GLO's menu names the machine running. Each machine runs on its own ROMs, which you send into
+the library (<a href="#install-roms">chapter 2</a>); one without them runs ZX/FM's own ROM instead, marked <b>ZX/FM
+ROM</b> in the list (<samp class="msg">ZX/FM ROM: 128K</samp> when picked).</p>
+<div class="figs"><figure data-shot="boot-48k"><figcaption>The 48K</figcaption></figure>
+<figure data-shot="boot-128k"><figcaption>The 128K's menu</figcaption></figure></div>
+</section>
+
+<section class="topic" id="machines-own-rom">
+<h3>ZX/FM's own ROM</h3>
+<p>The last two rows of GLO's MACHINE list choose the ROM the machines run: <b>OWNER'S ROMS</b> (yours when sent, else
+ZX/FM's; marked NOT SENT without them) or <b>ZX/FM'S ROM</b> (always ZX/FM's, yours kept in the library); EDIT picks it
+(a reset), and it is kept with the settings.</p>
+<p>Until the Spectrum's ROMs are in the library, every machine runs ZX/FM's own: a ROM written from scratch for ZX/FM,
+free like the rest of it. It starts with <samp>@ ZX/FM v1.0</samp> at the foot of the screen and answers as the 48K
+does: the same system variables, channels and streams, the routines at the addresses programs call (printing, the
+keyboard, the beeper, loading and saving on tape), the reports with their codes and words.</p>
+<p>Its BASIC is the 48K's: the keywords as the keyboard gives them (K mode at a statement's start, E mode for the
+functions, G for graphics, EDIT and the cursor keys on the listing), every statement of 48 BASIC with its functions,
+arrays, strings and their slices, READ and DATA, DEF FN, INPUT, SAVE, LOAD, VERIFY and MERGE on tape, the maths, the
+numbers printed as the 48K prints them, and the same pace as the original's. That loads and starts tapes: a loader in
+BASIC, then machine code.</p>
+<p>On the 128K, the +2, the Pentagon and the +2A / +3 it starts at the 128's menu, as the originals do: the cursor
+keys move, ENTER takes <b>Tape Loader</b> (LOAD ""; AUTOLOAD takes it for you), <b>128 BASIC</b>, the
+<b>Calculator</b> (type a sum, ENTER: its value, and the next sum starts from it), <b>48 BASIC</b> or, on the 128K and
+the Pentagon, the <b>Tape Tester</b> (a marker on a bar follows the tape's signal: the middle mark for a normal
+loading tone; any key goes back). 128 BASIC has keywords typed as words, PLAY on the AY (its notes, lengths, tempo,
+volume, envelope and repeats), the RAM disk (<code>SAVE !</code>, <code>LOAD !</code>, <code>CAT !</code>,
+<code>ERASE !</code>) and SPECTRUM to go to 48 BASIC. It edits on the whole screen, as the 128K does: the program
+listed, the cursor keys moving through it, a line changed where it stands and kept when you press ENTER or leave it, a
+command run from where you type it. EDIT opens its Options: back to 128 BASIC, <b>Renumber</b> (the lines from 10 in
+tens, GO TO and GO SUB following them), <b>Screen</b> (editing at the foot of the screen instead, and back) or
+<b>Exit</b> to the menu, the program kept. NEW goes back to the menu. One difference: a line with a mistake is kept as
+typed (the 128K refuses it), and the mistake shows when it runs.</p>
+<p>On the +2A / +3 with a disk in, it has its own +3DOS: the menu's foot says <samp>Drives A: and M: available.</samp>,
+the Loader starts a bootable disk or its DISK program, and +3 BASIC keeps its files on drive A as the +3 does:
+<code>SAVE "name"</code> (the old one kept as <code>.BAK</code>), <code>LOAD</code>, <code>CAT</code>,
+<code>ERASE</code>, <code>MOVE "a" TO "b"</code>, <code>COPY "a" TO "b"</code> (or <code>TO "m:"</code>, the RAM disk),
+<code>FORMAT "a:"</code>; <code>"t:"</code> before a name is the tape, <code>LOAD "t:"</code> makes it the default.
+Programs that call +3DOS from machine code find it where the +3 has it. A disk ZX/FM's ROM writes reads on a real +3,
+and the other way round.</p>
+<p>Not yet: the <samp>scroll?</samp> question (the screen scrolls on), the RS232. A program that needs what is
+missing, or that runs
+pieces from inside the original ROMs, stops with a report or goes wrong: send the originals for it.</p>
+</section>
+
+<section class="topic" id="machines-disks">
+<h3>Disks</h3>
+<p>A <code>.dsk</code> file sent to the FM-1 goes into the +3's drive A: the machine becomes the +2A / +3, starts with
+the disk in, and its menu's Loader runs the disk (<samp class="msg">DISK IN: name</samp>). <kbd>EDIT</kbd> on a disk in
+GLO's FILES does the same; DISK &gt; EJECT THE DISK takes it out.</p>
+<p><b>A new disk:</b> DISK &gt; NEW DISK makes a blank +3 disk in the library and puts it in the drive (<samp class="msg">NEW
+DISK IN: DISK 12.DSK</samp>): format nothing, save straight onto it.</p>
+<p><b>Writing to a disk:</b> a program or +3 BASIC saves to the disk as on a real +3. The disk's file in the library
+stays as it was sent; what is written is kept beside it, and written to the flash a second after the drive's motor
+stops (<samp class="msg">DISK: CHANGES KEPT</samp>), so switch the FM-1 off only after that. The next time the disk goes
+in, the changes are there, and the install page's GET reads the disk back with them in. A disk sent again from the
+computer is a fresh disk: its changes go.</p>
+<p><b>TR-DOS disks:</b> a <code>.trd</code> or <code>.scl</code> file goes into the Pentagon's drive A: the machine
+becomes the Pentagon and its Beta 128 disk interface boots the disk (TR-DOS runs its <code>boot</code>). With no
+TR-DOS ROM sent, ZX/FM's own TR-DOS boots it, beside ZX/FM's own ROM: <code>boot</code>, and from BASIC
+<code>RANDOMIZE USR 15619: REM : LOAD "name" CODE</code> (or <code>RUN</code>, a BASIC file, CODE at an address of
+your own), the machine-code calls games' loaders make, and its prompt: <code>RANDOMIZE USR 15616</code> (or a disk with
+no <code>boot</code>) shows <code>A&gt;</code>, where <code>CAT</code>, <code>LIST</code>, <code>LOAD</code>,
+<code>RUN</code>, <code>SAVE</code>, <code>ERASE</code>, <code>NEW</code> (<code>NEW "new","old"</code>: a file renamed),
+<code>MOVE</code> and <code>RETURN</code> work as on TR-DOS (the ones that write as on 5.03), also from a program with
+<code>RANDOMIZE USR 15619: REM :</code> before them. <code>FORMAT "name"</code> empties the disk's catalogue (the
+sectors of the files that were there are left, unlisted). COPY, MERGE and its other commands are not there yet. For all of TR-DOS, send the real one as a <code>.rom</code> file (versions 5.04 and 5.03, with the
+128K's ROMs): it is used whenever it is in the library. Writes are kept as on a +3 disk. Not yet: SAVE on TR-DOS 5.04
+hangs (5.03 saves).</p>
+</section>
+
+<section class="topic" id="machines-printer">
+<h3>The ZX Printer</h3>
+<p>The 16K, the 48K, the 128K and the +2 have Sinclair's ZX Printer plugged in: <code>COPY</code>, <code>LPRINT</code>
+and <code>LLIST</code> print on it at its own pace (a line of text takes most of a second, COPY about 15 seconds;
+<kbd class="z">BREAK</kbd> stops it), and so do programs that drive the printer themselves.</p>
+<p>What it prints goes into the library: a second after the printer stops, the paper so far is kept as
+<samp class="msg">PRINTED: PRINTOUT 1.PRN</samp>; printing again soon after adds to the same printout, ten seconds later
+starts a new one. To read it on the FM-1, pick it in FILES and press <kbd>EDIT</kbd>: the paper fills the screen,
+<kbd>SELECT</kbd> scrolls it, <kbd>ALGORITHM</kbd> turns a page, <kbd>GLO</kbd> closes it. The install page's <b>GET</b> (and
+the emulator page's) gives a printout back as a picture, a PNG 256 pixels wide.</p>
+<p>MACHINE &gt; <b>ZX PRINTER</b> unplugs it (OFF): then the printing commands do nothing, as on a Spectrum without
+one. 128 BASIC and +3 BASIC print to the RS232 or parallel printer, which is not there: the command waits until you
+press <kbd class="z">BREAK</kbd>, as on the real machines; 48 BASIC on the 128 prints on the ZX Printer.</p>
+</section>
+</section>

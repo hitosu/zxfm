@@ -1,0 +1,216 @@
+diff -ruN -x tests -x app -x zx -x __pycache__ a/fw/VERSION b/fw/VERSION
+--- a/fw/VERSION	2026-11-20 11:54:23.268339285 +0200
++++ b/fw/VERSION	2026-11-24 23:45:45.501240594 +0200
+@@ -1 +1 @@
+-1.0
++ZXFM
+diff -ruN -x tests -x app -x zx -x __pycache__ a/fw/device/app.ld b/fw/device/app.ld
+--- a/fw/device/app.ld	2026-11-02 02:48:27.750199995 +0200
++++ b/fw/device/app.ld	2026-11-25 00:39:04.263571845 +0200
+@@ -68,6 +68,7 @@
+     .pool (NOLOAD) : {
+         . = ALIGN(16); _pool_start = .;
+         *core_fx_fx.o(.pool .pool.*)      /* the effects' lines and the punch-in buffer at the very bottom */
++        *app_*.o(.pool .pool.*)           /* (ZX/FM's app: its CPU-only buffers there instead) */
+         _pool_fx_end = .;
+         *(.pool .pool.*)
+         . = ALIGN(4); _pool_end = .;
+diff -ruN -x tests -x app -x zx -x __pycache__ a/fw/device/crash_screen.c b/fw/device/crash_screen.c
+--- a/fw/device/crash_screen.c	2026-11-18 18:27:36.832750139 +0200
++++ b/fw/device/crash_screen.c	2026-11-25 00:17:09.340250926 +0200
+@@ -113,7 +113,7 @@
+     uint32_t i, wr = x->bus[0] & 0xFFu;
+     char s[44], *p;
+     lcd_fill(0, 0, 240, 240, RGB(160, 0, 0));
+-    CS_DRAW(0, 6, 240, &FONT_S, "PT/FM CRASH", C_WHITE, 1);
++    CS_DRAW(0, 6, 240, &FONT_S, "ZX/FM CRASH", C_WHITE, 1);
+     cs_pair(26, "VEC  ", x->vec, "PC   ", x->pc);
+     cs_pair(43, "EMU  ", x->emu, "DBG  ", x->dbg);
+     cs_pair(60, "RETS ", x->rets, "SP   ", x->sp);
+@@ -193,7 +193,7 @@
+     char s[44], *p;
+     uint32_t y = 98;
+     lcd_fill(0, 0, 240, 240, RGB(0, 0, 140));
+-    CS_DRAW(0, 6, 240, &FONT_S, "PT/FM FROZE", C_WHITE, 1);
++    CS_DRAW(0, 6, 240, &FONT_S, "ZX/FM FROZE", C_WHITE, 1);
+     CS_DRAW(0, 26, 240, &FONT_T, "THE WATCHDOG RESTARTED IT", C_WHITE, 1);
+     CS_DRAW(0, 46, 240, &FONT_S, "THE MAIN LOOP STOOD AT", C_WHITE, 1);
+     CS_DRAW(0, 63, 240, &FONT_S, x->step, C_WHITE, 1);
+diff -ruN -x tests -x app -x zx -x __pycache__ a/fw/device/main.c b/fw/device/main.c
+--- a/fw/device/main.c	2026-11-22 17:28:28.225621145 +0200
++++ b/fw/device/main.c	2026-11-25 00:17:10.060263175 +0200
+@@ -1757,7 +1757,7 @@
+     lcd_sync();
+     fm1_lcd_baud(4);
+     lcd_fill(0, 0, 240, 240, RGB(160, 0, 0));
+-    draw_text_box(0, 8, 240, &FONT_S, "PT/FM STOPPED", C_WHITE, 1);
++    draw_text_box(0, 8, 240, &FONT_S, "ZX/FM STOPPED", C_WHITE, 1);
+     draw_text_box(0, 100, 240, &FONT_T, why ? why : "", C_WHITE, 1);
+     crash_wait_reboot();
+     for (;;)
+diff -ruN -x tests -x app -x zx -x __pycache__ a/fw/device/usb.c b/fw/device/usb.c
+--- a/fw/device/usb.c	2026-11-02 02:27:43.228723244 +0200
++++ b/fw/device/usb.c	2026-11-24 23:45:48.729269359 +0200
+@@ -177,9 +177,9 @@
+ static const uint8_t STR2[] = {30, 3, 'F', 0, 'e', 0, 'l', 0, 'u', 0, 'c', 0, 'c', 0, 'a', 0, ' ', 0, 'U', 0, 'p', 0,
+                                'd', 0, 'a', 0, 't', 0, 'e', 0};
+ #else
+-static const uint8_t STR1[] = {12, 3, 'P', 0, 'T', 0, '/', 0, 'F', 0, 'M', 0};
+-static const uint8_t STR2[] = {22, 3, 'F', 0, 'M', 0, '-', 0, '1', 0, ' ', 0, 'P', 0, 'T', 0, '/', 0, 'F', 0, 'M', 0};
+-static const uint8_t STR3[] = {10, 3, 'P', 0, 'T', 0, 'F', 0, 'M', 0};   /* the serial number (USB_ISERIAL) */
++static const uint8_t STR1[] = {12, 3, 'Z', 0, 'X', 0, '/', 0, 'F', 0, 'M', 0};
++static const uint8_t STR2[] = {22, 3, 'F', 0, 'M', 0, '-', 0, '1', 0, ' ', 0, 'Z', 0, 'X', 0, '/', 0, 'F', 0, 'M', 0};
++static const uint8_t STR3[] = {10, 3, 'Z', 0, 'X', 0, 'F', 0, 'M', 0};   /* the serial number (USB_ISERIAL) */
+ #endif
+ 
+ static int get_desc(uint32_t wvalue, const uint8_t **d, uint16_t *l)
+diff -ruN -x tests -x app -x zx -x __pycache__ a/fw/loader/ldr_screen.c b/fw/loader/ldr_screen.c
+--- a/fw/loader/ldr_screen.c	2026-11-02 02:58:11.568829995 +0200
++++ b/fw/loader/ldr_screen.c	2026-11-25 00:17:08.772241261 +0200
+@@ -99,8 +99,8 @@
+     ldr_frame("UPDATE MODE", 0);
+     ldr_text(110, "CONNECT USB AND OPEN", 1, LDR_WHITE);
+     ldr_text(130, "THE INSTALL PAGE", 1, LDR_WHITE);
+-    ldr_text(176, why & STUB_W_OCT ? "OCT- WAS HELD" : why & STUB_W_REQ ? "PT/FM DID NOT START" :
+-                  "PT/FM IS NOT WHOLE", 1, LDR_GREY);
++    ldr_text(176, why & STUB_W_OCT ? "OCT- WAS HELD" : why & STUB_W_REQ ? "FIRMWARE DID NOT START" :
++                  "FIRMWARE IS NOT WHOLE", 1, LDR_GREY);
+ }
+ 
+ static void ldr_shown(uint32_t phase, uint32_t done, uint32_t total)   /* the bar and its line: CHECKING / WRITING */
+diff -ruN -x tests -x app -x zx -x __pycache__ a/fw/tools/build.py b/fw/tools/build.py
+--- a/fw/tools/build.py	2026-11-18 20:18:20.897541802 +0200
++++ b/fw/tools/build.py	2026-11-25 00:39:03.927566377 +0200
+@@ -58,7 +58,10 @@
+ import buildcode  # noqa: E402
+ import fm1pkg_make  # noqa: E402
+ import lz4blk  # noqa: E402
+-import make_installer  # noqa: E402
++try:                    # (ZX/FM: PT/FM's install page is not made; its own page comes later)
++    import make_installer  # noqa: E402
++except ImportError:
++    make_installer = None
+ import stackdepth  # noqa: E402
+ 
+ SLOT_XIP = 0x02000120               # app.bin offset 0 in the XIP map; the SPL jumps here: the start check
+@@ -174,9 +177,10 @@
+ # The update loader ("ota-FM-1_901": loader/, with device/usb.c, ota.c, libc.c, lcd.c and the start check's box),
+ # pinned: a change to its bytes is meant, and this number changes with it. The installers know it by what other
+ # firmwares check before staging it (its first bytes' mark, its load address, its size) and its USB identity.
+-LOADER_SHA256 = "0e742802eed1d2910ec3094d87ea2bd0c9acd71b485bce27db95525906e7622e"   # (both FM-1 flash chips)
++LOADER_SHA256 = "9d21f37b6ffc0e3e6f81b411461082aaa667bb5686b4d56146ba95d41f3fd0a1"   # (ZX/FM: PT/FM's loader with ZX/FM's
++# font and neutral texts: its code and layout byte for byte PT/FM's 0e742802eed1d291...; only the glyph table and two lines differ)   # (both FM-1 flash chips)
+ 
+-PRODUCT = "FM-1_7101"               # the package identity: the installers need FM-1_<digits>
++PRODUCT = os.environ.get("ZXFM_PRODUCT", "FM-1_9089")   # the package identity (ZX/FM's: the debug build 9089, the release 9088, fw/build.sh --release): the installers need FM-1_<digits>
+ if not re.fullmatch(r"FM-1_\d+", PRODUCT):
+     raise SystemExit(f"build: identity {PRODUCT!r}: the installers need FM-1_<digits>")
+ # The RAM's parts come from device/app.ld's symbols (the data region _data_lo .. _data_top: the pool, then the
+@@ -272,7 +276,8 @@
+     """the app's generated sources (fw/tools/gen.py; not for the bring-up app) and the device screens' fonts"""
+     GEN.mkdir(parents=True, exist_ok=True)
+     GEN_DEV.mkdir(parents=True, exist_ok=True)
+-    cmds = [[sys.executable, "-I", str(ROOT / "tools" / "gen_fonts.py"), "--c", str(GEN_DEV / "fonts.h")]]
++    cmds = [[sys.executable, "-I", str(SRC / "zx" / "gen_font.py"), "--device", str(GEN_DEV / "fonts.h"),   # (ZX/FM's
++             "--src", str(SRC / "zx" / "zxfont.txt")]]                                                      # font)
+     if not bringup:
+         cmds.insert(0, [sys.executable, "-I", str(SRC / "tools" / "gen.py"), str(GEN), *no_help()])
+     for cmd in cmds:
+@@ -316,8 +321,8 @@
+ def build_loader():
+     LDR.mkdir(parents=True, exist_ok=True)
+     src = SRC / "loader"
+-    r = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "gen_fonts.py"), "--loader", str(LDR / "ldr_font.h")],
+-                       cwd=ROOT, capture_output=True, text=True)
++    r = subprocess.run([sys.executable, "-I", str(SRC / "zx" / "gen_font.py"), "--loader", str(LDR / "ldr_font.h"),
++                        "--src", str(SRC / "zx" / "zxfont.txt")], cwd=ROOT, capture_output=True, text=True)   # (ZX/FM's font)
+     if r.returncode:
+         raise SystemExit("build: gen_fonts.py --loader failed\n" + r.stdout + r.stderr)
+     flags = [*CFLAGS, "-Ihal", "-Idevice", "-I" + rel(LDR)]
+@@ -412,7 +417,7 @@
+ 
+ def core_sources(bringup):
+     if bringup:
+-        return [SRC / "device" / "bringup.c"]
++        return sorted((SRC / "app").glob("*.c"))   # (ZX/FM's app in place of the bring-up app)
+     return sorted(SRC.glob("core/**/*.c")) + sorted(GEN.glob("*.c"))
+ 
+ 
+@@ -460,7 +465,8 @@
+         if s.parent == GEN:                       # generated sources name core's headers by file name
+             fl += ["-I" + d for d in hdirs]
+         if bringup:
+-            fl += ["-Idevice"]
++            fl += ["-Idevice", "-Izx", "-Izx/gen", f'-DZX_FW_ID="{PRODUCT}"']
++            fl[0] = "-O2"                         # (ZX/FM's app: the Z80 at -O2, as its tests are meant)
+         src = rw / s.relative_to(SRC / "core") if rw and r.startswith("core/") else s
+         jobs.append((src, OBJ / name, fl))
+     for f in OBJ.glob("*.o"):
+@@ -793,7 +799,8 @@
+         errors.append("RAM: the data region is not the pool first, then the variables, then the spare zone "
+                       "(device/app.ld)")
+     errors += room_check(s, sym, dis, notes)
+-    errors += probe_calls_check()
++    if (SRC / "core" / "play" / "player.c").exists():   # (ZX/FM: PT/FM's player and its probes are not here)
++        errors += probe_calls_check()
+     dlo, dhi = sym("_dbg_start"), sym("_dbg_end")
+     if dlo is not None and dhi is not None and dhi > dlo:   # the debug part: reached only from the guarded callers
+         calls = dbg_calls(dis, dlo, dhi)
+@@ -970,7 +977,7 @@
+     number = VERSION.read_text().strip() if VERSION.exists() else ""
+     if not number:
+         raise SystemExit("build: no version number in fw/VERSION")
+-    if release:
++    if release or os.environ.get("ZXFM_RELEASE"):   # (ZX/FM's release: its app built as the bring-up one)
+         return number
+     if DEBUG:                                       # its own time, so each debug build is told apart
+         return number + " " + time.strftime("%m-%d %H:%M", time.localtime(t)) + " DEBUG"
+@@ -1050,13 +1057,14 @@
+         raise SystemExit("build: checks failed")
+     dest = DIST if release else DIST_DEBUG if debug else OUT
+     dest.mkdir(parents=True, exist_ok=True)
+-    name = "ptfm-bringup" if bringup else "ptfm-debug" if debug else "ptfm"
++    name = "zxfm-debug" if bringup else "ptfm-debug" if debug else "ptfm"
+     pkg = fm1pkg_make.ufw(flash, ota, PRODUCT)
+     (dest / f"{name}.fwsc").write_bytes(pkg)
+     demo = DIST / "demo.ptfmdsk"
+     part = (OUT / "ptfm-debug-part.bin").read_bytes() if debug else None
+     page = make_installer.make(pkg, PRODUCT, dest / (f"{name}-install.html" if bringup else "install.html"),
+-                               version=ver, disk=demo if demo.exists() else None, debug=debug, part=part)
++                               version=ver, disk=demo if demo.exists() else None, debug=debug,
++                               part=part) if make_installer else "(none: ZX/FM makes its own)"
+     print(f"version  {ver}  build {code}  (built {time.strftime('%Y-%m-%d %H:%M', time.localtime(t_built))}, "
+           f"{time.strftime('%H:%M', time.gmtime(t_built))} UTC)")
+     print(f"app      {OUT / 'ptfm.bin'}  {len(img)} B")
+diff -ruN -x tests -x app -x zx -x __pycache__ a/fw/tools/stackdepth.py b/fw/tools/stackdepth.py
+--- a/fw/tools/stackdepth.py	2026-11-14 09:42:08.830554107 +0200
++++ b/fw/tools/stackdepth.py	2026-11-25 01:11:10.075088389 +0200
+@@ -29,6 +29,10 @@
+ # name stands for every function of that name (static ones may repeat); a target the image lacks is reported, not
+ # counted (a hook set by nothing in this build).
+ HOOKS = (
++    ("live_ex: ZX/FM's debug app, the Z80's instance in RAM (.data) run in the audio context", ["zx_exec", "zx_exec_flat"],
++     ["app_audio", "live_half"]),
++    ("PLAT_FAR / plat_c2_post: ZX/FM's AY, a half's job (core 2's room), run by core 1 when core 2 does not take it",
++     ["ay_job"], ["app_audio", "zxl_half"]),
+     ("player_out, player_usb: the output's and USB audio's taps (app_audio_out, app_audio_usb)",
+      ["out_block", "usb_block"], ["player_audio", "pl_audio_c"]),
+     ("pl_src: a source's own song, pattern and tracks' sounds (LOOPS; RECORD PATTERN's preview)",
+@@ -45,7 +49,7 @@
+     ("fast_fn: plat_fast's 1 kHz tick (the controller inside PT/FM: ctlmode.c's cm_fast)", ["cm_fast"],
+      ["fm1_timer5_irq", "fast_tick"]),
+     ("plat_c2_post's job: a block's effects and output, or its voice job, handed over (one core, or core 2 stopped: run "
+-     "at once)", ["pl_c2_job", "pl_v2_job"], ["plat_c2_post"]),
++     "at once)", ["pl_c2_job", "pl_v2_job", "ay_job"], ["plat_c2_post"]),
+     ("PLAT_FAR: the voice job's time, core 2's timer read in its room (the job runs from the image)", ["plat_c2_us"],
+      ["pl_v2_job"]),
+     ("PLAT_FAR: core 1 runs a block's job, CUT's, the output stage or the half's effects, in core 2's room (RAM)",
+@@ -56,7 +60,7 @@
+     ("PLAT_FAR: DJ's decks' own effects and their DJ FILTERs, on core 1 with the effects' code in core 2's room",
+      ["fx_strip_lr", "fx_djfilter", "fx_djfilter_rest"], ["pl_audio_a", "pl_dj_mix"]),
+     ("core 2's queue: the jobs its loop runs, each handed over by fm1_cpu1_post (a block's job or its voice job,"
+-     " plat_c2_post's)", ["pl_c2_job", "pl_v2_job"], ["fm1_c1_loop"]),
++     " plat_c2_post's)", ["pl_c2_job", "pl_v2_job", "ay_job"], ["fm1_c1_loop"]),
+     ("core 2's park: a fault on core 2 waits there, in its room, out of a call's reach (fm1_irq.h); and a fill or copy"
+      " core 2 refused (fm1_cpu1.h's fm1_c2_dest_ok)", ["fm1_c1_park"], ["fm1_fault_c", "c2_memset", "c2_memcpy"]),
+ )

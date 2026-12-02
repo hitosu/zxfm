@@ -1,0 +1,45 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="first-steps" data-kind="basics">
+<h2>First steps</h2>
+<p class="lead">A program from the computer to the FM-1, loaded, played, saved and loaded again.</p>
+
+<section class="topic" id="first-send">
+<h3>Send a program</h3>
+<ol class="steps">
+<li>On the install page, open LIBRARY and press CONNECT.</li>
+<li>Drop a tape (<code>.tap</code> or <code>.tzx</code>) on the card, or press ADD FILES. The FM-1 takes it into its
+library, puts it in, and says <samp class="msg">TAPE IN</samp>.</li>
+</ol>
+</section>
+
+<section class="topic" id="first-load">
+<h3>Load it</h3>
+<ol class="steps">
+<li>Press <kbd>PLAY</kbd>: the TAPE overlay lists your tapes, the one in first, with its blocks.</li>
+<li>Press <kbd>PLAY</kbd> again: with BASIC or the 128K's menu waiting, ZX/FM types the load for you (48K:
+<code>LOAD ""</code>; 128K: Tape Loader) and the tape loads.</li>
+</ol>
+<div class="figs"><figure data-shot="tape-overlay"><figcaption>The TAPE overlay: the tape in, its blocks</figcaption></figure>
+<figure data-shot="demo"><figcaption>ZX/FM's own demo, loaded</figcaption></figure></div>
+<aside class="memo">Most tapes load at once (TAPE LOADS: INSTANT). A program that loads its own way plays the tape's
+real signal, fast and silent; <a href="#tapes">chapter 6</a> tells more.</aside>
+</section>
+
+<section class="topic" id="first-play">
+<h3>Play it</h3>
+<p>The note keys start on the GAME page: QAOP under the right hand, the cursor keys in the middle, SPACE, M, Z, X and
+SYMBOL SHIFT under the left, ENTER on <kbd class="n">26</kbd>. A game that uses a joystick: turn <kbd>PRESETS</kbd>
+one click to the JOYSTICK page. To type, turn on to the keyboard's rows (<a href="#keys-pages">chapter 8</a>).</p>
+<div class="figs"><figure data-shot="keys-game"><figcaption>The GAME page's keys, shown after a page change</figcaption></figure></div>
+</section>
+
+<section class="topic" id="first-save">
+<h3>Save and load the moment</h3>
+<ol class="steps">
+<li>Tap <kbd>SAVE</kbd>: the moment is saved into slot 1 of this program (<samp class="msg">SAVED: name 1.Z80</samp>).</li>
+<li>Play on; tap <kbd>ARP</kbd> to go back to that moment.</li>
+<li>Hold <kbd>SAVE</kbd> to pick another of the eight slots (<a href="#snapshots">chapter 7</a>).</li>
+</ol>
+</section>
+</section>

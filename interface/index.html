@@ -1,0 +1,429 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>ZX/FM · interface</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #000; color: #d7d7d7; font: 15px/1.45 system-ui, "Segoe UI", Arial, sans-serif; }
+  header, nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; border-bottom: 1px solid #222; }
+  .logo { font: 700 18px ui-monospace, Consolas, monospace; color: #fff; margin-right: 10px; }
+  .logo span { color: #00d7d7; font-weight: 400; }
+  .logo a.home { color: inherit; text-decoration: none; } .logo a.home:hover { text-decoration: underline; }   /* (ZX/FM: its page, the site) */
+  button { background: #111; color: #e6e6e6; border: 1px solid #555; padding: 6px 11px; font: 600 13px ui-monospace, Consolas, monospace; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: #00d7d7; }
+  button:disabled { opacity: .4; cursor: default; }
+  button[aria-pressed="true"] { background: #00575a; border-color: #00d7d7; }
+  .state { font: 13px ui-monospace, Consolas, monospace; color: #9fd; }
+  .state.warn { color: #ff7070; }
+  main { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(460px, 2fr); gap: 18px; padding: 14px; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+  h2 { margin: 0 0 8px; font: 700 14px ui-monospace, Consolas, monospace; color: #ffff00; letter-spacing: 1px; }
+  .file { display: flex; gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px solid #1a1a1a; }
+  .file span:first-child { flex: 1; font-family: ui-monospace, Consolas, monospace; word-break: break-all; }
+  .file span:nth-child(2) { color: #888; font-size: 13px; white-space: nowrap; }
+  .drop { border: 2px dashed #444; padding: 14px; text-align: center; color: #999; margin-bottom: 10px; }
+  .drop.over { border-color: #00d7d7; color: #fff; }
+  /* the keyboard as the 48K's: 40 keys of one size on a black plate, the rows staggered by quarters of a key; on each key
+     its letter or digit, SYMBOL SHIFT's sign or word in red, its keyword (the number row: its colour) under them; on
+     the plate above it the E mode's word in green (the number row: CAPS SHIFT's, in white), under it the red one */
+  .kb { position: relative; display: grid; gap: 3px; padding: 14px 12px 22px; background: #0b0b0c; border: 1px solid #222;
+        border-radius: 10px; user-select: none; touch-action: none; overflow: hidden; }
+  .kb::after { content: ""; position: absolute; right: 0; bottom: 0; width: 64px; height: 12px;
+               background: linear-gradient(90deg, #d70000 0 25%, #d7d700 25% 50%, #00d700 50% 75%, #00d7d7 75%); }
+  .kb .row { display: grid; grid-template-columns: repeat(43, minmax(0, 1fr)); }
+  .kb .cell { grid-column: span 4; display: flex; flex-direction: column; min-width: 0; padding: 0 2px; }
+  .kb .up, .kb .dn { font: 700 12px/17px system-ui, "Segoe UI", Arial, sans-serif; text-align: center; white-space: nowrap;
+                     overflow: hidden; height: 17px; letter-spacing: .01em; }
+  .kb .up { color: #3fe83f; } .kb .up.caps { color: #fff; }
+  .kb .dn { color: #ff6a6a; }
+  .kb button { position: relative; height: 60px; padding: 0; border: 1px solid #000; border-radius: 6px; overflow: hidden;
+               background: linear-gradient(#3c3c3e, #252527); box-shadow: 0 2px 0 #000, inset 0 1px 0 rgba(255,255,255,.14);
+               font: 700 12px system-ui, "Segoe UI", Arial, sans-serif; color: #fff; }
+  .kb button:hover { border-color: #555; }
+  .kb button .ch { position: absolute; left: 7px; top: 4px; font: 700 25px/1 ui-monospace, Consolas, monospace; color: #fff; }
+  .kb button .sy { position: absolute; right: 6px; top: 6px; font-size: 14px; color: #ff6a6a; }
+  .kb button .sy.word { font-size: 11px; top: 7px; right: 5px; }
+  .kb .fit { display: flex; justify-content: center; }      /* (its text, .t, narrowed by fitKeys() when wider than its key) */
+  .kb .t { display: inline-block; white-space: nowrap; transform-origin: center; }
+  .kb button.wide .ch .t { display: block; }
+  .kb button .kw { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font-size: 12px; color: #fff;
+                   white-space: nowrap; letter-spacing: .01em; }
+  .kb button.wide .ch { position: static; display: block; font: 700 13px/1.2 system-ui, "Segoe UI", Arial, sans-serif; padding: 0 2px; white-space: normal; }
+  .kb button.wide { display: grid; place-items: center; }
+  .kb button.down { background: #d7d700; }
+  .kb button.down * { color: #000 !important; }
+  .kb button.latch { background: linear-gradient(#00777a, #00575a); border-color: #00d7d7; }
+  .mono { font: 13px ui-monospace, Consolas, monospace; color: #aaa; }
+  p.help { color: #999; font-size: 14px; }
+  .shot { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+  .shot canvas { width: 480px; max-width: 100%; aspect-ratio: 1; image-rendering: pixelated; background: #111; border: 1px solid #333; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><a class="home" href="https://hitosu.github.io/zxfm/" title="ZX/FM's page" aria-label="ZX/FM's page">ZX/FM</a> <span>INTERFACE</span></div>
+  <button id="connect" title="find an FM-1 running ZX/FM on USB (the browser asks for MIDI)">CONNECT</button>
+  <button id="auto" disabled title="the 48K: LOAD &quot;&quot;; the 128K: its Tape Loader (the tape in, else the library's newest)">AUTOLOAD</button>
+  <button id="reset" disabled>RESET</button>
+  <button id="m48" disabled>48K</button>
+  <button id="m128" disabled>128K</button>
+  <button id="snap" disabled title="the FM-1's machine now as a .z80 snapshot, to keep (it stands while it is read)">GET A SNAPSHOT</button>
+  <button id="cap" disabled title="the FM-1's screen as it is now (240 x 240), shown below, to save as a PNG">CAPTURE SCREEN</button>
+  <button id="keys" disabled aria-pressed="false" title="the computer's keyboard (and a gamepad, the joystick) as the FM-1's">KEYBOARD TO IT: OFF</button>
+  <span class="state" id="state">NOT CONNECTED</span>
+</header>
+<nav><span class="mono" id="line">THE FM-1: -</span></nav>
+<main>
+  <section>
+    <h2>THE FM-1'S FILES</h2>
+    <div class="drop" id="drop">DROP FILES HERE, OR <button id="send" disabled>SEND FILES</button><br>
+      <span class="mono">.tap .tzx .sna .z80 .dsk .trd .scl .zxmap .rom, or a .zip of them: added to the library, nothing started</span></div>
+    <input type="file" id="file" accept=".tap,.tzx,.sna,.z80,.dsk,.trd,.scl,.zxmap,.rom,.zip" multiple hidden>
+    <div id="files"><p class="mono">CONNECT FIRST</p></div>
+  </section>
+  <section>
+    <h2>A SPECTRUM'S KEYBOARD</h2>
+    <div class="kb" id="kb"></div>
+    <p class="help">Each key goes to the FM-1 while it is held. CAPS SHIFT and SYMBOL SHIFT stay down when clicked, till
+      clicked again. With KEYBOARD TO IT on, the computer's keys are the Spectrum's: SHIFT CAPS SHIFT, CTRL or ALT
+      SYMBOL SHIFT, BACKSPACE DELETE, ESC BREAK, the arrows the cursor keys, , . / ; ' - = through SYMBOL SHIFT; a
+      gamepad is the joystick chosen in GLO's menu.</p>
+    <div id="shotbox" hidden>
+      <h2>THE FM-1'S SCREEN</h2>
+      <div class="shot"><canvas id="shot" width="240" height="240"></canvas>
+        <div><button id="savepng">SAVE PNG</button><p class="mono" id="shotwhen"></p></div></div>
+    </div>
+  </section>
+</main>
+<script>
+/*LIB*/
+</script>
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  let link = null, busy = false, keysOn = false;
+  const say = (t, warn) => { $("state").textContent = t; $("state").classList.toggle("warn", !!warn); };
+  async function one(what, fn) {                     // one thing at a time on the link
+    if (!link || busy) return;
+    busy = true;
+    try { await fn(); } catch (e) { say(what + ": " + e, true); } finally { busy = false; }
+  }
+  function download(bytes, name) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  /* -------------------------------------------------------------------- connecting --- */
+  let poll = 0;
+  const ALL = ["auto", "reset", "m48", "m128", "snap", "cap", "keys", "send"];
+  function disconnect() {                            /* DISCONNECT: the FM-1 let go, the page as before CONNECT */
+    clearInterval(poll);
+    if (link) link.close();
+    link = null;
+    for (const id of ALL) $(id).disabled = true;
+    setKeys(false);
+    $("connect").textContent = "CONNECT";
+    $("line").textContent = "THE FM-1: -";
+    $("files").replaceChildren(Object.assign(document.createElement("p"), { className: "mono", textContent: "CONNECT FIRST" }));
+    say("DISCONNECTED");
+  }
+  $("connect").addEventListener("click", async () => {
+    if (busy) return;
+    if (link) { disconnect(); return; }
+    if (!navigator.requestMIDIAccess) { say("NO WEB MIDI IN THIS BROWSER (CHROME OR EDGE)", true); return; }
+    let access;
+    try { access = await navigator.requestMIDIAccess({ sysex: true }); } catch (e) { say("MIDI REFUSED: " + e.message, true); return; }
+    say("LOOKING FOR THE FM-1");
+    link = await ZxLink.find(access);
+    if (!link) { say("NO FM-1 RUNNING ZX/FM ON USB", true); return; }
+    say("CONNECTED");
+    for (const id of ALL) $(id).disabled = false;
+    $("connect").textContent = "DISCONNECT";
+    setKeys(true);
+    listFiles();
+    poll = setInterval(async () => {
+      if (busy || !link) return;
+      const s = await link.state();
+      if (s) $("line").textContent = "THE FM-1: " + s;
+    }, 2000);
+  });
+  $("auto").addEventListener("click", () => one("AUTOLOAD", () => link.ask(0x13)));
+  $("reset").addEventListener("click", () => one("RESET", () => link.ask(0x12)));
+  $("m48").addEventListener("click", () => one("48K", () => link.ask(0x14, [0])));
+  $("m128").addEventListener("click", () => one("128K", () => link.ask(0x14, [1])));
+
+  /* ----------------------------------------------------------------------- files --- */
+  async function listFiles() {
+    const l = await link.files();
+    const el = $("files");
+    if (!l) { el.replaceChildren(Object.assign(document.createElement("p"), { className: "mono", textContent: "THE LIBRARY DID NOT ANSWER" })); return; }
+    const head = Object.assign(document.createElement("p"), { className: "mono",
+      textContent: l.files.length + " FILES, " + l.free + " KB FREE (" + l.most + " KB THE MOST FOR ONE)" });
+    el.replaceChildren(head);
+    for (const f of l.files) {
+      const row = document.createElement("div"), get = document.createElement("button"), del = document.createElement("button");
+      row.className = "file";
+      row.append(Object.assign(document.createElement("span"), { textContent: f.name }),
+                 Object.assign(document.createElement("span"), { textContent: (ZX_KIND_NAME[f.kind] || "FILE") + " " + f.size.toLocaleString("en") + " B" }));
+      get.textContent = f.kind === ZX_PRN ? "GET (PNG)" : "GET";
+      get.addEventListener("click", () => one("GET", async () => {
+        const d = await link.get(f, (n, all) => say("GETTING " + f.name + ": " + Math.round(100 * n / all) + "%"));
+        if (!d) { say("GET: NOT WHOLE: " + f.name, true); return; }
+        if (f.kind === ZX_PRN) download(zxPrnPng(d), f.name.replace(/\.prn$/i, "") + ".png");
+        else download(d, f.name);
+        say("GOT: " + f.name);
+      }));
+      del.textContent = "DELETE";
+      del.addEventListener("click", () => one("DELETE", async () => {
+        const gone = await link.del(f);
+        say(gone ? "DELETED: " + f.name : "NOT DELETED: " + f.name, !gone);
+        await listFiles();
+      }));
+      row.append(get, del);
+      el.append(row);
+    }
+  }
+  async function readFiles(file) {                   // a file's tapes, snapshots, ...: itself, or a .zip's
+    const d = new Uint8Array(await file.arrayBuffer());
+    if (/\.zip$/i.test(file.name)) {
+      let inside = [];
+      try { inside = await zxUnzip(d); } catch (e) { say(file.name + ": " + e.message, true); return []; }
+      return inside.map((f) => ({ kind: zxKindOf(f.name), data: f.data, name: f.name })).filter((f) => f.kind);
+    }
+    const kind = zxKindOf(file.name);
+    if (!kind) { say(file.name + ": NOT A FILE ZX/FM TAKES", true); return []; }
+    return [{ kind, data: d, name: file.name }];
+  }
+  function send(files) {
+    one("SENDING", async () => {
+      const all = [];
+      for (const f of files) all.push(...await readFiles(f));
+      for (const f of all) {
+        const r = await link.upload(f.kind, f.data, f.name, (k, n) => say("SENDING " + f.name + ": " + k + " OF " + n), true);
+        say(r.ok ? "ADDED: " + f.name : f.name + ": " + r.why, !r.ok);
+        if (!r.ok) break;
+      }
+      await listFiles();
+    });
+  }
+  $("send").addEventListener("click", () => $("file").click());
+  $("file").addEventListener("change", () => { const f = [...$("file").files]; $("file").value = ""; if (f.length) send(f); });
+  const drop = $("drop");
+  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); if (link) send([...e.dataTransfer.files]); });
+
+  /* a .z80 of the FM-1's machine, piece by piece (SysEx 32) */
+  $("snap").addEventListener("click", () => one("GET A SNAPSHOT", async () => {
+    say("READING THE FM-1'S MACHINE");
+    const all = [];
+    for (let i = 0; i < 400; i++) {
+      const r = await link.ask(0x32, [i & 0x7F, i >> 7], 3000, (d) => d[6] === (i & 0x7F) && d[7] === i >> 7);
+      if (!r || r.length < 10) { say("THE SNAPSHOT DID NOT COME", true); return; }
+      all.push(...unpack7(r.slice(9, -1)));
+      if (!r[8]) break;
+    }
+    const s = new Uint8Array(all);
+    const name = "zxfm-" + ({ 0: "48k", 4: "128k", 7: "plus3", 9: "pentagon", 12: "plus2" }[s[34]] || "zx") + "-" +
+      new Date().toISOString().slice(0, 19).replace(/[-:T]/g, "") + ".z80";
+    download(s, name);
+    say("SAVED: " + s.length + " BYTES (.Z80)");
+  }));
+
+  /* the FM-1's LCD as it is now, piece by piece (SysEx 31: 240 x 240 RGB565, low byte first; the FM-1 draws nothing
+     till the last piece, so the picture is one moment's), shown, and saved as a PNG on SAVE PNG */
+  let shotName = "";
+  $("cap").addEventListener("click", () => one("CAPTURE SCREEN", async () => {
+    const all = new Uint8Array(115200);
+    let at = 0;
+    for (let i = 0; i < 400 && at < all.length; i++) {
+      const r = await link.ask(0x31, [i & 0x7F, i >> 7], 3000, (d) => d[6] === (i & 0x7F) && d[7] === i >> 7);
+      if (!r || r.length < 10) { say("THE SCREEN DID NOT COME", true); return; }
+      const p = unpack7(r.slice(9, -1));
+      all.set(p.slice(0, all.length - at), at);
+      at += p.length;
+      say("CAPTURING THE SCREEN: " + Math.min(100, Math.round(100 * at / all.length)) + "%");
+      if (!r[8]) break;
+    }
+    if (at < all.length) { say("THE SCREEN CAME SHORT: " + at + " OF 115,200 BYTES", true); return; }
+    const c = $("shot"), g = c.getContext("2d"), img = g.createImageData(240, 240);
+    for (let k = 0; k < 240 * 240; k++) {
+      const v = all[2 * k] | all[2 * k + 1] << 8;
+      img.data[4 * k] = (v >> 11) * 255 / 31;
+      img.data[4 * k + 1] = ((v >> 5) & 63) * 255 / 63;
+      img.data[4 * k + 2] = (v & 31) * 255 / 31;
+      img.data[4 * k + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    const now = new Date();
+    shotName = "zxfm-screen-" + now.toISOString().slice(0, 19).replace(/[-:T]/g, "") + ".png";
+    $("shotwhen").textContent = "TAKEN " + now.toLocaleTimeString();
+    $("shotbox").hidden = false;
+    say("SCREEN CAPTURED");
+  }));
+  $("savepng").addEventListener("click", () => {
+    $("shot").toBlob((b) => { if (b) b.arrayBuffer().then((a) => download(new Uint8Array(a), shotName || "zxfm-screen.png")); }, "image/png");
+  });
+
+  /* ------------------------------------------------------------- the keys to it --- */
+  const ZK = {};
+  ["CAPS", "Z", "X", "C", "V", "A", "S", "D", "F", "G", "Q", "W", "E", "R", "T", "1", "2", "3", "4", "5",
+   "0", "9", "8", "7", "6", "P", "O", "I", "U", "Y", "ENTER", "L", "K", "J", "H", "SPACE", "SYM", "M", "N", "B"]
+    .forEach((k, i) => { ZK[k] = i; });
+  const held = new Array(40).fill(0);
+  function key(k, on) {                              // a Spectrum key down / up (SysEx 11; no answer waited for)
+    const z = ZK[k];
+    held[z] += on ? 1 : -1;
+    if (held[z] < 0) held[z] = 0;
+    if ((on && held[z] === 1) || (!on && held[z] === 0)) {
+      if (link) try { link.output.send([0xF0, 0x7D, 0x50, 0x54, 0x5A, 0x11, z, on ? 0 : 1, 0xF7]); } catch (_) {}
+      const b = document.querySelector('.kb button[data-k="' + k + '"]');
+      if (b) b.classList.toggle("down", on);
+    }
+  }
+  function setKeys(on) {
+    keysOn = on;
+    $("keys").setAttribute("aria-pressed", String(on));
+    $("keys").textContent = on ? "KEYBOARD TO IT: ON" : "KEYBOARD TO IT: OFF";
+  }
+  $("keys").addEventListener("click", () => setKeys(!keysOn));
+
+  /* the on-screen keyboard: the 48K's four rows; CAPS SHIFT and SYMBOL SHIFT latch */
+  const ROWS = [["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"], ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+                ["A", "S", "D", "F", "G", "H", "J", "K", "L", "ENTER"], ["CAPS", "Z", "X", "C", "V", "B", "N", "M", "SYM", "SPACE"]];
+  const LABEL = { CAPS: "CAPS SHIFT", SYM: "SYMBOL SHIFT", ENTER: "ENTER", SPACE: "BREAK SPACE" };
+  /* the 48K's legends (fw/core/zx/zxkeys.h's words): [above the key in green (E mode; the number row: its colour, on
+     the key in that colour), on it in white (K mode's keyword; the number row: CAPS SHIFT's, above it in white), on it
+     in red (SYMBOL SHIFT's), under it in red (E mode with SYMBOL SHIFT)] */
+  const OFFSET = [0, 2, 3, 1];                       /* (each row's start, in quarters of a key) */
+  const COLOUR = { BLUE: "#5a78ff", RED: "#ff5050", MAGENTA: "#ff5aff", GREEN: "#3ddc3d", CYAN: "#3ee0e0", YELLOW: "#f0f03e",
+                   WHITE: "#ffffff", BLACK: "#8a8a8a" };
+  const LEG = {
+    1: ["BLUE", "EDIT", "!", "DEF FN"], 2: ["RED", "CAPS LOCK", "@", "FN"], 3: ["MAGENTA", "TRUE VID", "#", "LINE"],
+    4: ["GREEN", "INV VIDEO", "$", "OPEN #"], 5: ["CYAN", "←", "%", "CLOSE #"], 6: ["YELLOW", "↓", "&", "MOVE"],
+    7: ["WHITE", "↑", "'", "ERASE"], 8: ["", "→", "(", "POINT"], 9: ["", "GRAPHICS", ")", "CAT"],
+    0: ["BLACK", "DELETE", "_", "FORMAT"],
+    Q: ["SIN", "PLOT", "<=", "ASN"], W: ["COS", "DRAW", "<>", "ACS"], E: ["TAN", "REM", ">=", "ATN"],
+    R: ["INT", "RUN", "<", "VERIFY"], T: ["RND", "RANDOMIZE", ">", "MERGE"], Y: ["STR$", "RETURN", "AND", "["],
+    U: ["CHR$", "IF", "OR", "]"], I: ["CODE", "INPUT", "AT", "IN"], O: ["PEEK", "POKE", ";", "OUT"],
+    P: ["TAB", "PRINT", "\"", "©"],
+    A: ["READ", "NEW", "STOP", "~"], S: ["RESTORE", "SAVE", "NOT", "|"], D: ["DATA", "DIM", "STEP", "\\"],
+    F: ["SGN", "FOR", "TO", "{"], G: ["ABS", "GO TO", "THEN", "}"], H: ["SQR", "GO SUB", "↑", "CIRCLE"],
+    J: ["VAL", "LOAD", "-", "VAL$"], K: ["LEN", "LIST", "+", "SCREEN$"], L: ["USR", "LET", "=", "ATTR"],
+    Z: ["LN", "COPY", ":", "BEEP"], X: ["EXP", "CLEAR", "£", "INK"], C: ["LPRINT", "CONTINUE", "?", "PAPER"],
+    V: ["LLIST", "CLS", "/", "FLASH"], B: ["BIN", "BORDER", "*", "BRIGHT"], N: ["INKEY$", "NEXT", ",", "OVER"],
+    M: ["PI", "PAUSE", ".", "INVERSE"],
+  };
+  const el = (cls, text) => Object.assign(document.createElement("span"), { className: cls, textContent: text });
+  const latched = { CAPS: false, SYM: false };
+  ROWS.forEach((r, ri) => {
+    const row = Object.assign(document.createElement("div"), { className: "row" });
+    r.forEach((k, ki) => {
+      const b = document.createElement("button"), cell = Object.assign(document.createElement("div"), { className: "cell" });
+      const g = LEG[k];
+      b.dataset.k = k;
+      const digit = ri === 0, up = el("up", g ? (digit ? g[1] : g[0]) : "");
+      if (digit) up.classList.add("caps");
+      if (g) {
+        const kw = el("kw", digit ? g[0] : g[1]);
+        if (digit) kw.style.color = COLOUR[g[0]] || "#fff";
+        const sy = el("sy", g[2]);
+        if (g[2].length > 2) sy.classList.add("word");
+        b.append(el("ch", k), sy, kw);
+        b.title = k + ": " + (digit ? "CAPS SHIFT " + g[1] + (g[0] ? ", " + g[0] : "") : g[1] + ", E " + g[0]) +
+                  ", SYMBOL SHIFT " + g[2] + ", E + SYMBOL SHIFT " + g[3];
+      } else {
+        b.classList.add("wide");
+        const ch = el("ch", "");
+        for (const word of (LABEL[k] || k).split(" ")) ch.append(Object.assign(document.createElement("span"), { className: "t", textContent: word }));
+        b.append(ch);
+      }
+      if (ki === 0) cell.style.gridColumn = (OFFSET[ri] + 1) + " / span 4";
+      cell.append(up, b, el("dn", g ? g[3] : ""));
+      if (k === "CAPS" || k === "SYM") {
+        b.addEventListener("click", () => { latched[k] = !latched[k]; b.classList.toggle("latch", latched[k]); key(k, latched[k]); });
+      } else {
+        const up = () => { if (b.dataset.on) { delete b.dataset.on; key(k, false); } };
+        b.addEventListener("pointerdown", (e) => { e.preventDefault(); b.dataset.on = "1"; key(k, true); });
+        b.addEventListener("pointerup", up);
+        b.addEventListener("pointerleave", up);
+      }
+      row.append(cell);
+    });
+    $("kb").append(row);
+  });
+
+  /* a legend wider than its key (a keyword, the plate's words) narrowed to fit, at load and on resize */
+  function fitKeys() {
+    for (const t of document.querySelectorAll(".kb .t")) {
+      t.style.transform = "";
+      const box = t.closest(".kw, .up, .dn, .sy, .ch"), key = t.closest("button") || box;
+      const room = (box.classList.contains("sy") ? key.clientWidth * 0.5 : key.clientWidth) - 6;
+      const w = t.getBoundingClientRect().width;
+      if (w > room && room > 0) t.style.transform = "scaleX(" + (room / w).toFixed(3) + ")";
+    }
+  }
+  for (const s of document.querySelectorAll(".kb .kw, .kb .up, .kb .dn, .kb .sy.word")) {
+    const t = Object.assign(document.createElement("span"), { className: "t", textContent: s.textContent });
+    s.replaceChildren(t);
+    if (!s.classList.contains("sy")) s.classList.add("fit");
+  }
+  window.addEventListener("resize", fitKeys);
+  requestAnimationFrame(fitKeys);
+  if (document.fonts) document.fonts.ready.then(fitKeys);
+
+  /* the computer's keyboard and a gamepad (KEYBOARD TO IT) */
+  const MAP = { Enter: ["ENTER"], NumpadEnter: ["ENTER"], Space: ["SPACE"], ShiftLeft: ["CAPS"], ShiftRight: ["CAPS"],
+                ControlLeft: ["SYM"], ControlRight: ["SYM"], AltLeft: ["SYM"], AltRight: ["SYM"],
+                Backspace: ["CAPS", "0"], Escape: ["CAPS", "SPACE"], ArrowLeft: ["CAPS", "5"], ArrowDown: ["CAPS", "6"],
+                ArrowUp: ["CAPS", "7"], ArrowRight: ["CAPS", "8"], Comma: ["SYM", "N"], Period: ["SYM", "M"],
+                Slash: ["SYM", "V"], Semicolon: ["SYM", "O"], Quote: ["SYM", "P"], Minus: ["SYM", "J"], Equal: ["SYM", "L"] };
+  for (const c of "ABCDEFGHIJKLMNOPQRSTUVWXYZ") MAP["Key" + c] = [c];
+  for (const c of "0123456789") { MAP["Digit" + c] = [c]; MAP["Numpad" + c] = [c]; }
+  const down = new Map();
+  window.addEventListener("keydown", (ev) => {
+    const keys = MAP[ev.code];
+    if (!keysOn || !link || !keys || ev.metaKey) return;
+    ev.preventDefault();
+    if (down.has(ev.code)) return;
+    down.set(ev.code, keys);
+    keys.forEach((k) => key(k, true));
+  });
+  window.addEventListener("keyup", (ev) => {
+    const keys = down.get(ev.code);
+    if (!keys) return;
+    ev.preventDefault();
+    down.delete(ev.code);
+    keys.forEach((k) => key(k, false));
+  });
+  window.addEventListener("blur", () => { for (const keys of down.values()) keys.forEach((k) => key(k, false)); down.clear(); });
+  let padSent = 0;
+  (function pads() {                                 // the d-pad or the left stick, buttons 0-3 fire: Kempston's bits (SysEx 19)
+    const gps = navigator.getGamepads ? navigator.getGamepads() : [];
+    let d = 0;
+    for (const g of gps) {
+      if (!g || !g.connected) continue;
+      const b = (i) => g.buttons[i] && g.buttons[i].pressed, x = g.axes[0] || 0, y = g.axes[1] || 0;
+      if (b(15) || x > 0.5) d |= 1;
+      if (b(14) || x < -0.5) d |= 2;
+      if (b(13) || y > 0.5) d |= 4;
+      if (b(12) || y < -0.5) d |= 8;
+      if (b(0) || b(1) || b(2) || b(3)) d |= 16;
+    }
+    if (keysOn && link && d !== padSent) { padSent = d; try { link.output.send([0xF0, 0x7D, 0x50, 0x54, 0x5A, 0x19, d, 0xF7]); } catch (_) {} }
+    requestAnimationFrame(pads);
+  })();
+})();
+</script>
+</body>
+</html>

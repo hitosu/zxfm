@@ -1,0 +1,22 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="specs" data-kind="appendix">
+<h2>Specifications</h2>
+<table>
+<tbody>
+<tr><th>Machines</th><td>ZX Spectrum 48K, 128K, +2, +2A / +3; Pentagon 128. A Z80 written for ZX/FM, exact to the
+T-state, contended memory and the floating bus as the machines have them.</td></tr>
+<tr><th>Picture</th><td>256 x 192 and the border on the FM-1's 240 x 240: FIT, STRETCH, CROP, ZOOM, BORDER; 50 frames a
+second, only the rows that change sent to the screen</td></tr>
+<tr><th>Sound</th><td>16-bit at 44.1 kHz; the beeper's edges band-limited; the AY-3-8912 or the YM2149 (1.7734 MHz, the
+Pentagon's 1.75); TurboSound; mono, ABC or ACB stereo; the FM-1 as a USB sound input</td></tr>
+<tr><th>Tapes</th><td><code>.tap</code>, <code>.tzx</code>: the ROM's loads at once, others as the real signal (fast
+and silent, or at their own speed and heard); recording 48 BASIC's SAVE</td></tr>
+<tr><th>Snapshots</th><td><code>.sna</code> (48K, 128K), <code>.z80</code> (versions 1-3); 8 slots a program, saved as
+<code>.z80</code></td></tr>
+<tr><th>Disks</th><td><code>.dsk</code> (standard and extended) in the +3's drive A; <code>.trd</code>, <code>.scl</code> in the Pentagon's (TR-DOS the owner's ROM, else ZX/FM's own); writes kept beside the image</td></tr>
+<tr><th>Library</th><td>about 412 KB of the FM-1's flash; a file 307 KB at most</td></tr>
+<tr><th>Key maps</th><td>32 maps, 400 lines, 16 macros, 256 steps</td></tr>
+</tbody>
+</table>
+</section>

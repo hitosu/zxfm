@@ -1,0 +1,74 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="panel" data-kind="basics">
+<h2>The panel</h2>
+<p class="lead">What each of the FM-1's controls does in ZX/FM, as BASE, the built-in key map, has them.</p>
+<figure data-panel="k-MASTER k-SELECT k-PRESETS k-ALGORITHM k-K1 k-K3 k-K4 b-GLO b-SAVE b-ARP b-SEL b-OCT+ b-PLAY b-REC b-HOME b-EDIT b-OCT-"><figcaption>The
+knobs and buttons ZX/FM uses, numbered as in the tables below.</figcaption></figure>
+
+<section class="topic" id="panel-buttons">
+<h3>The buttons</h3>
+<table class="keys">
+<thead><tr><th>Button</th><th>Tap</th><th>Held</th></tr></thead>
+<tbody>
+<tr><td>8 <kbd>GLO</kbd></td><td>the menu (<a href="#menu">chapter 5</a>); in the menu, back, or closed</td><td>the MAPS
+screen: what every input does now (<a href="#keys-maps-screen">chapter 8</a>)</td></tr>
+<tr><td>9 <kbd>SAVE</kbd></td><td>the machine saved into the current snapshot slot</td><td>the SNAPSHOT overlay, to
+save into another slot (<a href="#snapshots">chapter 7</a>)</td></tr>
+<tr><td>10 <kbd>ARP</kbd></td><td>the current slot loaded</td><td>the SNAPSHOT overlay, to load another</td></tr>
+<tr><td>11 <kbd>SEL</kbd></td><td>the Spectrum's <kbd class="z">ENTER</kbd>, held while held</td><td></td></tr>
+<tr><td>12 <kbd>OCT+</kbd></td><td>the Spectrum's <kbd class="z">ENTER</kbd> too</td><td></td></tr>
+<tr><td>13 <kbd>PLAY</kbd></td><td>the TAPE overlay: the tapes and their blocks (<a href="#tapes-overlay">chapter
+6</a>)</td><td></td></tr>
+<tr><td>14 <kbd>REC</kbd></td><td>recording started or stopped: 48 BASIC's SAVE goes to a new tape (<a href="#tapes-rec">chapter 6</a>)</td><td></td></tr>
+<tr><td>15 <kbd>HOME</kbd></td><td></td><td>2 s: RESET (from 0.4 s <samp class="msg">HOLD HOME: RESET</samp> says it is
+coming, so a touch does nothing)</td></tr>
+<tr><td>16 <kbd>EDIT</kbd></td><td>in the menu, an action row run; in the TAPE overlay, AUTOLOAD from the block; in the
+SNAPSHOT overlay, the save, load or delete done</td><td></td></tr>
+<tr><td>17 <kbd>OCT-</kbd></td><td>the Spectrum's <kbd class="z">BREAK</kbd> (<kbd class="z">CAPS SHIFT</kbd> + <kbd class="z">SPACE</kbd>),
+held while held</td><td>while switching on: the FM-1's update mode (<a href="#install-update">chapter 2</a>)</td></tr>
+</tbody>
+</table>
+<p>The other buttons do nothing in BASE; a key map can give them jobs.</p>
+</section>
+
+<section class="topic" id="panel-knobs">
+<h3>The knobs</h3>
+<table class="keys">
+<thead><tr><th>Knob</th><th>Turned</th></tr></thead>
+<tbody>
+<tr><td>1 <kbd>MASTER</kbd></td><td>the volume</td></tr>
+<tr><td>2 <kbd>SELECT</kbd></td><td>in the menu and the overlays, a row; on the MAPS screen, an input; otherwise the cursor up
+and down, as K4</td></tr>
+<tr><td>3 <kbd>PRESETS</kbd></td><td>the note keys' pages (<a href="#keys-pages">chapter 8</a>): a click, the next page, and
+a picture of the keys shows what each now is</td></tr>
+<tr><td>4 <kbd>ALGORITHM</kbd></td><td>in the menu, a value; in the TAPE overlay, a block; on the MAPS screen, the page;
+otherwise, in the CROP and ZOOM fits, the picture panned left and right (<a href="#screen">chapter 9</a>)</td></tr>
+<tr><td>5 <kbd>K1</kbd></td><td>in the menu, a value; in the TAPE overlay, a block</td></tr>
+<tr><td>6 <kbd>K3</kbd></td><td>the cursor left and right, a step a click; from the third quick click in a row the key is
+held, so the Spectrum repeats it till you stop turning</td></tr>
+<tr><td>7 <kbd>K4</kbd></td><td>the cursor up and down, the same way; in the SNAPSHOT overlay, its mode: SAVE INTO, LOAD
+FROM, DELETE</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="topic" id="panel-screen">
+<h3>The screen</h3>
+<p>The Spectrum's picture fills the screen as FIT says (<a href="#screen">chapter 9</a>). ZX/FM's own things come over
+it: the menu and the overlays in a blue box (the machine stands still meanwhile), the keys' picture at the foot after
+a page change, and toasts: a line at the foot for two seconds saying what was just done.</p>
+<div class="figs"><figure data-shot="toast-saved"><figcaption>A toast: a snapshot just saved</figcaption></figure></div>
+</section>
+
+<section class="topic" id="panel-leds">
+<h3>The lights</h3>
+<p><b>With the menu or an overlay open, the lit buttons are the ones that do something there</b>, and only those:
+<kbd>GLO</kbd> always (back, or closed); in the menu <kbd>EDIT</kbd> on a row it runs, <kbd>REC</kbd> on a row it opens;
+in the TAPE overlay <kbd>PLAY</kbd>, <kbd>EDIT</kbd> and <kbd>SEL</kbd>; in the SNAPSHOT overlay <kbd>EDIT</kbd> and the
+mode's <kbd>SAVE</kbd> or <kbd>ARP</kbd>.</p>
+<p>Otherwise: a note key lights while it is down, and while the keys' picture shows, the keys with a job on the page
+glow. <kbd>SAVE</kbd> and <kbd>ARP</kbd> glow while the current slot holds a snapshot, <kbd>PLAY</kbd> while a tape is in
+(blinking while its signal plays), <kbd>REC</kbd> lights while recording, <kbd>GLO</kbd> glows always.</p>
+</section>
+</section>

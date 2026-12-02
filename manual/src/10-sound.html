@@ -1,0 +1,41 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="sound" data-kind="screen">
+<h2>Sound</h2>
+<p class="lead">The beeper on every machine, the AY sound chip on the 128K ones, TurboSound's second AY when asked.</p>
+
+<section class="topic" id="sound-output">
+<h3>OUTPUT</h3>
+<table>
+<thead><tr><th>SOUND &gt; OUTPUT</th><th></th></tr></thead>
+<tbody>
+<tr><td><b>MONO</b></td><td>the same sound on both channels (the default): everything heard on the FM-1's speaker,
+which plays one channel</td></tr>
+<tr><td><b>STEREO ABC</b></td><td>the AY's channel A to the left, C to the right, B and the beeper in the middle: for
+headphones</td></tr>
+<tr><td><b>STEREO ACB</b></td><td>A to the left, B to the right, C in the middle: the other way music was mixed</td></tr>
+<tr><td><b>MUTED</b></td><td>silent</td></tr>
+</tbody>
+</table>
+<p>The <kbd>MASTER</kbd> knob is the volume. While the menu or an overlay is open the machine stands, silent.</p>
+</section>
+
+<section class="topic" id="sound-chip">
+<h3>CHIP</h3>
+<p>SOUND &gt; CHIP: the <b>AY-3-8912</b> the 128K had, or the <b>YM2149</b>, Yamaha's version of it that the later
+models and many clones used. Music sounds the same in its notes; the YM's envelopes rise and fall in twice as many,
+smaller steps, so buzzing basses and slow fades are smoother.</p>
+</section>
+
+<section class="topic" id="sound-ts">
+<h3>TURBOSOUND</h3>
+<p>SOUND &gt; TURBOSOUND ON gives the machine a second AY on the same ports, as the TurboSound card had it: music
+written for two chips plays all six channels. OFF, the one AY of the 128K.</p>
+</section>
+
+<section class="topic" id="sound-usb">
+<h3>Recording on a computer</h3>
+<p>Over its USB cable the FM-1 is also a sound input for the computer (on Windows "Line (FM-1 ZX/FM)"): record it with
+any recording program, and you get what the speaker plays, in stereo with STEREO ABC.</p>
+</section>
+</section>

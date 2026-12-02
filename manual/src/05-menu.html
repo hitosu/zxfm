@@ -1,0 +1,57 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="menu" data-kind="screen">
+<h2>The menu</h2>
+<p class="lead"><kbd>GLO</kbd> opens it, and closes it. The machine stands still while it is open, and goes on when it
+closes.</p>
+<div class="figs"><figure data-shot="menu"><figcaption>GLO's menu, its title the machine</figcaption></figure>
+<figure data-shot="menu-screen"><figcaption>A submenu: SCREEN</figcaption></figure></div>
+
+<section class="topic" id="menu-use">
+<h3>Using it</h3>
+<table class="keys">
+<thead><tr><th>Key</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><kbd>GLO</kbd></td><td>the menu opened; in a submenu, back; at the top, closed</td></tr>
+<tr><td><kbd>SELECT</kbd></td><td>a row picked (eight show at once; a longer list scrolls, <code>^</code> and <code>v</code>
+in the title say so)</td></tr>
+<tr><td><kbd>K1</kbd>, <kbd>ALGORITHM</kbd></td><td>a value row's value changed at once, a step a click</td></tr>
+<tr><td><kbd>EDIT</kbd></td><td>an action row run, or the row picked in a list taken; the menu closes</td></tr>
+<tr><td><kbd>REC</kbd></td><td>a submenu opened (a row with <code>&gt;</code>)</td></tr>
+</tbody>
+</table>
+<p>The three lines at the foot say which of these do something on the row picked, and so do the buttons' lights: only
+those that do something are lit. <b>Values and lists:</b> a short setting is a value, turned with <kbd>K1</kbd> and seen
+at once (JOYSTICK, OUTPUT, FIT ...). A choice that resets the machine, or one of many, is a list: a row each, the one in
+use marked <b>IN USE</b>, the list opening on it, and <kbd>EDIT</kbd> takes the row picked: the machines, the files, the
+key maps.</p>
+<p><b>The options are kept:</b> when the menu closes with one changed, the machine, the key map, the joystick, the sound,
+TURBOSOUND, TAPE LOADS and the screen's options are written to the library, and the next power-on starts with them.</p>
+</section>
+
+<section class="topic" id="menu-rows">
+<h3>The rows</h3>
+<table>
+<thead><tr><th>Row</th><th>What</th></tr></thead>
+<tbody>
+<tr><td>FILES &gt;</td><td>the library's files, the newest first: <kbd>EDIT</kbd> loads the one picked, <kbd>REC</kbd>
+opens its own rows, LOAD (or AUTOLOAD, USE ...) and DELETE (<a href="#library-files">chapter 12</a>)</td></tr>
+<tr><td>TAPE &gt;</td><td>AUTOLOAD (a reset, then the load typed: <code>LOAD ""</code> on the 48K, the menu's Tape Loader
+on the 128K; with no tape in, the library's newest goes in first), TAPES AND BLOCKS (the TAPE overlay), TAPE TO ITS
+START, TAPE SIGNAL, TAPE LOADS, RECORDING (<a href="#tapes">chapter 6</a>)</td></tr>
+<tr><td>DISK &gt;</td><td>EJECT THE DISK, NEW DISK (<a href="#machines-disks">chapter 11</a>)</td></tr>
+<tr><td>SNAPSHOTS &gt;</td><td>SAVE and LOAD (the current slot, as <kbd>SAVE</kbd> and <kbd>ARP</kbd> do), SLOT (which is
+current), ALL SLOTS (the SNAPSHOT overlay) (<a href="#snapshots">chapter 7</a>)</td></tr>
+<tr><td>MACHINE &gt;</td><td>16K, 48K, 128K, +2, PENTAGON, +2A/+3: <kbd>EDIT</kbd> starts the one picked (a reset); then RESET,
+NMI, FAST (the machine as fast as it goes, silent), PAUSE and ZX PRINTER (<a href="#machines-printer">chapter 11</a>)</td></tr>
+<tr><td>KEYS &gt;</td><td>MAP &gt; (the key maps: <kbd>EDIT</kbd> puts the one picked in use), JOYSTICK (the joystick the
+JOYSTICK page is), MAPS (the MAPS screen) (<a href="#keys">chapter 8</a>)</td></tr>
+<tr><td>SOUND &gt;</td><td>OUTPUT (MONO, STEREO ABC, STEREO ACB, MUTED), CHIP (AY-3-8912, YM2149), TURBOSOUND (<a href="#sound">chapter 10</a>)</td></tr>
+<tr><td>SCREEN &gt;</td><td>FIT, FILTER, AFTERGLOW, PALETTE (<a href="#screen">chapter 9</a>)</td></tr>
+</tbody>
+</table>
+<p>Every job a button does is in the menu too, so a key map that gives <kbd>SAVE</kbd>, <kbd>ARP</kbd>, <kbd>REC</kbd>
+or <kbd>HOME</kbd> other jobs loses nothing.</p>
+<div class="figs"><figure data-shot="menu-machine"><figcaption>MACHINE: the machines, the one running IN USE</figcaption></figure></div>
+</section>
+</section>

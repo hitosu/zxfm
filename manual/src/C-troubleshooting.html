@@ -1,0 +1,26 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="troubleshooting" data-kind="appendix">
+<h2>Troubleshooting</h2>
+<table>
+<thead><tr><th>What happens</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>BASIC says @ ZX/FM v1.0, and a program stops with a report or does not start</td><td>The machine runs ZX/FM's
+own ROM, which has not everything the originals have yet (<a href="#machines-own-rom">chapter 11</a>): send the
+Spectrum's ROMs from the install page's LIBRARY (<a href="#install-roms">chapter 2</a>), then reset.</td></tr>
+<tr><td>No sound from the speaker</td><td>A cable in the output jack mutes it. SOUND &gt; OUTPUT: MONO (the speaker plays
+one channel), not MUTED. Turn <kbd>MASTER</kbd> up.</td></tr>
+<tr><td>The keys do nothing in a game</td><td>Turn <kbd>PRESETS</kbd>: the page may be the wrong one. A joystick game:
+the JOYSTICK page, and KEYS &gt; JOYSTICK the kind the game asks for. Hold <kbd>GLO</kbd> to see what each key does
+now.</td></tr>
+<tr><td>A tape does not load</td><td>Try TAPE &gt; TAPE LOADS: REAL. A loader that waits for the tape by hand: TAPE &gt;
+TAPE SIGNAL: PLAYING. The tape may need the 128K, or the 48K: MACHINE.</td></tr>
+<tr><td>A key map does nothing</td><td>A map needs pages, its own or a parent's: <code>PARENT BASE</code>. The toast
+after sending it names a line it refused.</td></tr>
+<tr><td>The install page does not find the FM-1</td><td>Use Chrome or Edge, allow MIDI, and close other programs that
+use the FM-1's MIDI port. Unplug and plug the cable again.</td></tr>
+<tr><td>The FM-1 does not start, or hangs</td><td>Switch it off; hold <kbd>OCT-</kbd> while switching it on: its update
+mode. Install again from the page (<a href="#install-update">chapter 2</a>).</td></tr>
+</tbody>
+</table>
+</section>

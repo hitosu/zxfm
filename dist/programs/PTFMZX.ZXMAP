@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Vasily Kazantsev
+# PT/FM/ZX on the FM-1: the map in use while its tape (PTFMZX.TAP) is in (specs/maps.md, "A map of a program's own")
+MAP PTFMZX
+PARENT BASE
+TITLE PT/FM/ZX
+# the note keys: C4 to G5 the editor's piano (C4 its octave's C), F3 OFF, G3 the field cleared
+08 KEY Z
+09 KEY S
+10 KEY X
+11 KEY D
+12 KEY C
+13 KEY V
+14 KEY G
+15 KEY B
+16 KEY H
+17 KEY N
+18 KEY J
+19 KEY M
+20 KEY Q
+21 KEY 2
+22 KEY W
+23 KEY 3
+24 KEY E
+25 KEY R
+26 KEY 5
+27 KEY T
+01 KEY 1
+03 KEY DELETE
+# A3 a row inserted in the track at the cursor, B3 that row out; F#3 the mark (copy and cut from it to the cursor),
+# G#3 the last change undone (again: done again)
+05 KEY SYM+Q
+07 KEY SYM+A
+02 KEY SYM+B
+04 KEY SYM+1
+# the buttons: PLAY the song from here or stop, SEL (BASE's ENTER) the pattern again and again, OCT- OCT+ the octave,
+# ENV the instrument's page, FX the order's loop here (on the instrument's page its loop step), LFO a new position (held:
+# 3 or 6 tracks, TurboSound's second AY),
+# SEQ LOAD, EDIT SAVE (REC first, to keep it on a tape)
+PLAY    KEY SPACE
+OCT-    KEY SYM+Z
+OCT+    KEY SYM+X
+ENV     KEY SYM+T
+FX      KEY SYM+I
+LFO     TAP KEY SYM+N HOLD KEY SYM+R
+SEQ     KEY SYM+L
+EDIT    KEY SYM+S
+# ARP the track copied (held: the pattern; two taps: the track cut), HOME pasted (held 2 s: RESET, as BASE's)
+ARP     TAP KEY SYM+G HOLD KEY SYM+H DOUBLE KEY SYM+Y
+HOME    TAP KEY SYM+U LONG RESET
+# the knobs: SELECT the rows, K1 the fields, K2 the instrument, K3 the position, K4 the pattern there (on the
+# instrument's page the field's value), ALG the speed
+SELECT  KNOB KEY UP KEY DOWN STEP REPEAT 3
+K1      KNOB KEY LEFT KEY RIGHT STEP REPEAT 3
+K2      KNOB KEY SYM+C KEY SYM+V STEP
+K3      KNOB KEY SYM+O KEY SYM+P STEP
+K4      KNOB KEY SYM+J KEY SYM+K STEP
+ALG     KNOB KEY SYM+W KEY SYM+E STEP
+# PRESETS the step (the rows an entry moves the cursor on)
+PRESETS KNOB KEY SYM+D KEY SYM+F STEP

@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="screen" data-kind="screen">
+<h2>The screen</h2>
+<p class="lead">The Spectrum's picture is 256 x 192 dots with a border round it; the FM-1's screen is 240 x 240. GLO's
+SCREEN &gt; says how one goes on the other.</p>
+
+<section class="topic" id="screen-fit">
+<h3>FIT</h3>
+<table>
+<thead><tr><th>FIT</th><th></th></tr></thead>
+<tbody>
+<tr><td><b>FIT</b></td><td>the picture's width at 15/16, its height whole, the border's strips above and below (the
+default)</td></tr>
+<tr><td><b>STRETCH</b></td><td>the screen filled: the width as FIT, the height at 1.25, no border</td></tr>
+<tr><td><b>CROP</b></td><td>dot for dot: 240 of the 256 columns, 8 cut at each side</td></tr>
+<tr><td><b>ZOOM</b></td><td>1.25 both ways: the middle of the picture, big</td></tr>
+<tr><td><b>BORDER</b></td><td>everything at 3/4, the side borders too, as a television showed it</td></tr>
+</tbody>
+</table>
+<div class="figs"><figure data-shot="fit-fit"><figcaption>FIT</figcaption></figure>
+<figure data-shot="fit-stretch"><figcaption>STRETCH</figcaption></figure>
+<figure data-shot="fit-crop"><figcaption>CROP</figcaption></figure>
+<figure data-shot="fit-zoom"><figcaption>ZOOM</figcaption></figure>
+<figure data-shot="fit-border"><figcaption>BORDER</figcaption></figure></div>
+<p><b>The pan:</b> CROP and ZOOM leave part of the picture's width out. Turn <kbd>ALGORITHM</kbd> (outside the menu)
+to move it left or right, 8 pixels a click (<samp class="msg">PAN: THE LEFT EDGE</samp> at the end). It is back in the
+middle at the next power-on.</p>
+</section>
+
+<section class="topic" id="screen-filter">
+<h3>FILTER, AFTERGLOW, PALETTE</h3>
+<ul>
+<li><b>FILTER</b>, how a scaled picture is made: <b>SHARP</b> (the default: one column in a group blended, the rest as
+they are), <b>AVERAGE</b> (each dot the mix of what it covers: smooth), <b>NEAREST</b> (a column dropped: crisp,
+uneven).</li>
+<li><b>AFTERGLOW</b>: each picture drawn over the one before it at 15, 25, 50 (the default) or 75 percent, as a CRT's
+glow: the flicker some games use for more colours or more sprites becomes steady. OFF for sharp moving edges.</li>
+<li><b>PALETTE</b>: SPECTRUM's colours, or a monochrome monitor's: GREYSCALE, GREEN, AMBER.</li>
+</ul>
+</section>
+</section>

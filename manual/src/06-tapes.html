@@ -1,0 +1,60 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="tapes" data-kind="screen">
+<h2>Tapes</h2>
+<p class="lead">A tape is a <code>.tap</code> or <code>.tzx</code> file of the library. One is in at a time, as in a
+cassette player.</p>
+<p>A tape made for the 128K (its BASIC uses PLAY or SPECTRUM), put in or AUTOLOADed on the 16K or the 48K, shows
+<samp class="msg">THIS TAPE NEEDS A 128K</samp>: the 48K would stop at those words with C Nonsense in BASIC, as a real
+one does. MACHINE &gt; 128K, or another 128K-class machine, plays it.</p>
+
+<section class="topic" id="tapes-loads">
+<h3>How tapes load</h3>
+<p>GLO's TAPE &gt; <b>TAPE LOADS</b> says how:</p>
+<table>
+<thead><tr><th>TAPE LOADS</th><th></th></tr></thead>
+<tbody>
+<tr><td><b>INSTANT</b></td><td>the Spectrum's own loader takes each block at once (the default). A program that loads
+its own way still gets the tape's real signal, played fast and silent while it loads.</td></tr>
+<tr><td><b>REAL</b></td><td>every block as its real signal, fast and silent: the loading stripes as they were, in
+seconds.</td></tr>
+<tr><td><b>REAL+SOUND</b></td><td>the real signal at its own speed, heard: the whole experience.</td></tr>
+</tbody>
+</table>
+<p>The signal starts by itself when a program listens for it (AUTO PLAY), and stops when nothing has listened for a
+while; it goes on from where it stopped. TAPE &gt; TAPE SIGNAL starts or stops it by hand, for a loader AUTO PLAY does
+not see. TAPE TO ITS START winds it back.</p>
+</section>
+
+<section class="topic" id="tapes-overlay">
+<h3>The TAPE overlay</h3>
+<p><kbd>PLAY</kbd> opens it: the library's tapes, the one in first, the others newest first; the tape's blocks below,
+<code>&gt;</code> at the one it stands at: the block being played, with how far into it (<code>42%</code>), else the
+next.</p>
+<div class="figs"><figure data-shot="tape-overlay"><figcaption>The TAPE overlay</figcaption></figure></div>
+<table class="keys">
+<thead><tr><th>Key</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><kbd>SELECT</kbd></td><td>another tape</td></tr>
+<tr><td><kbd>ALGORITHM</kbd>, <kbd>K1</kbd></td><td>another block</td></tr>
+<tr><td><kbd>PLAY</kbd></td><td>that tape from that block: with a loader waiting, put in there and the load goes on;
+with BASIC or the 128K's menu idle, the load typed for you; with a program running, put in for its next load</td></tr>
+<tr><td><kbd>EDIT</kbd></td><td>a reset, the tape in, and the load typed (AUTOLOAD) from that block</td></tr>
+<tr><td><kbd>SEL</kbd></td><td><b>FAST FORWARD</b>: the load under way as fast as it goes (no reset)</td></tr>
+<tr><td><kbd>GLO</kbd></td><td>closed; a signal it stopped goes on</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="topic" id="tapes-rec">
+<h3>Recording a tape</h3>
+<p>Tap <kbd>REC</kbd> (<samp class="msg">REC: SAVE GOES TO A NEW TAPE</samp>), then <code>SAVE</code> from BASIC as on
+a real Spectrum: each block saved goes into a new tape file of the library, named after the first program saved. Tap
+<kbd>REC</kbd> again to stop (<samp class="msg">REC STOPPED: name</samp>). The tape can be loaded again, or read back
+to the computer from the install page. With TAPE LOADS REAL (or REAL+SOUND) the SAVE takes its real time, its stripes
+on the border; BREAK in its data stops it and nothing of that block is recorded
+(<samp class="msg">SAVE STOPPED: NOT RECORDED</samp>).</p>
+<aside class="note">REC catches 48 BASIC's SAVE (and the programs that save through it). A program with its own saving
+routine is not recorded yet.</aside>
+</section>
+</section>

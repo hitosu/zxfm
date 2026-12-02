@@ -1,0 +1,39 @@
+; PT/FM/ZX's six-track test song (tests/zx/ptfmzx_host.c): TurboSound, D-F on the second AY; each chip its own noise
+; period, envelope (8xx, 9xx, the buzz) and mixer, the speed shared
+name SIX TRACKS
+tracks 6
+speed 4
+order 0 1 0 loop 1
+
+instrument 1 PLUCK
+  F T - 0 0 0
+  C T - 0 0 0
+  loop
+  9 T - 0 0 1
+  8 T - 0 0 -1
+instrument 2 NOISE
+  F - N 3 0 0
+  A - N 12 0 0
+  5 - N 20 0 0
+  0 - - 0 0 0
+instrument 3 BUZZ
+  F T - 0 0 0 B
+  loop
+  C T - 0 0 0 B
+instrument 4 HAT
+  C - N 1 0 0
+  6 - N 1 0 0
+  0 - - 0 0 0
+
+pattern 0 rows 8
+  00  C-4 01 F . .. | C-2 02 . . .. | E-4 01 8 0 37 | C-2 03 . . .. | --- .. . . .. | G-4 01 . 4 24
+  01  --- .. . . .. | --- .. . . .. | --- .. . 0 37 | --- .. . . .. | C-5 04 . . .. | --- .. . 4 24
+  02  E-4 .. . 1 04 | C-2 02 . . .. | --- .. . . .. | D-2 .. . . .. | --- .. . . .. | --- .. . 4 24
+  03  --- .. . . .. | --- .. . . .. | OFF .. . . .. | --- .. . . .. | C-5 04 . . .. | OFF .. . . ..
+  04  G-4 .. . 8 0C | --- .. . . .. | C-5 01 . . .. | E-2 03 . . .. | --- .. . . .. | C-4 01 . 8 0A
+  05  --- .. . 9 02 | OFF .. . . .. | --- .. . . .. | --- .. . . .. | C-5 04 . . .. | --- .. . 9 05
+  06  OFF .. . . .. | --- .. . . .. | --- .. . 2 08 | C-2 .. . F 03 | --- .. . . .. | --- .. . . ..
+  07  --- .. . . .. | C-3 02 . . .. | --- .. . . .. | --- .. . . .. | C-5 04 . . .. | OFF .. . . ..
+pattern 1 rows 4
+  00  A-3 01 F . .. | --- .. . . .. | --- .. . . .. | A-1 03 . . .. | C-5 04 . . .. | E-5 01 . 3 10
+  02  --- .. . . .. | C-2 02 . . .. | C-4 01 . . .. | --- .. . . .. | C-5 04 . . .. | --- .. . . ..

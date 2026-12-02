@@ -1,0 +1,49 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Vasily Kazantsev -->
+<section class="chapter" id="library" data-kind="screen">
+<h2>The library</h2>
+<p class="lead">Your files live in the FM-1's flash: about 400 KB, kept through power-off and installs.</p>
+
+<section class="topic" id="library-files">
+<h3>Files on the FM-1</h3>
+<p>Tapes, snapshots (your slots among them), disks, key maps and the machines' ROMs, each as it was sent. GLO's FILES &gt; lists them,
+a row each, the newest first: <kbd>SELECT</kbd> picks one.</p>
+<table class="keys">
+<thead><tr><th>Key</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><kbd>EDIT</kbd></td><td>the file taken: a tape put in and loaded, a snapshot loaded, a disk put in the +3's drive,
+a map put in use</td></tr>
+<tr><td><kbd>REC</kbd></td><td>the file's own rows, its name the title: LOAD (AUTOLOAD for a tape, START THE +3 WITH IT
+for a disk, USE for a map, START ITS MACHINE for a ROM) and DELETE (gone from the library; back to the files, the menu open, to delete more)</td></tr>
+</tbody>
+</table>
+<p>A disk goes out of the drive with DISK &gt; EJECT THE DISK; DISK &gt; NEW DISK makes a blank one.</p>
+<div class="figs"><figure data-shot="menu-files"><figcaption>FILES</figcaption></figure></div>
+<p>A file is 307 KB at most. When the room is there but in pieces, ZX/FM moves files to make it (<samp class="msg">MAKING ROOM</samp>);
+when it is not, <samp class="msg">NO ROOM: DELETE A FILE</samp>.</p>
+</section>
+
+<section class="topic" id="library-page">
+<h3>The install page's LIBRARY</h3>
+<p>CONNECT finds the FM-1 running ZX/FM. The page lists its files with their sizes and shows how the flash is used;
+ADD FILES (or files dropped on it) sends tapes, snapshots, disks, key maps and <code>.zip</code> files of them; GET
+reads a file back to the computer (a recorded tape, a slot as a <code>.z80</code>); DELETE, pressed twice, deletes
+it.</p>
+</section>
+
+<section class="topic" id="library-emulator">
+<h3>The emulator page</h3>
+<p>ZX/FM also runs in a browser: the emulator page is ZX/FM's own firmware on a drawn FM-1, with sound. Its library
+is kept by the browser. Try a program there before sending it.</p>
+</section>
+
+<section class="topic" id="library-interface">
+<h3>The interface page</h3>
+<p>The interface page works the FM-1 from the computer over USB: CONNECT finds it; files dropped there (or SEND FILES)
+go into its library and nothing starts; its files can be read back (GET; a printout as a picture) or deleted; AUTOLOAD,
+RESET, 48K, 128K and GET A SNAPSHOT do as their names say; CAPTURE SCREEN shows the FM-1's screen as it is now, at
+twice its size, and SAVE PNG keeps it as a picture. With KEYBOARD TO IT on, the computer's keyboard and a
+gamepad are the FM-1's; a Spectrum's keyboard on the page sends its keys too, CAPS SHIFT and SYMBOL SHIFT staying down
+till clicked again.</p>
+</section>
+</section>
