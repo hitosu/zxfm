@@ -7,5 +7,7 @@
   "play": "https://hitosu.github.io/zxfm/emulator/",
   "cheat": "https://hitosu.github.io/zxfm/manual/",
   "image": "img/card.png",
-  "color": "#00FFFF"
+  "video": "https://youtu.be/uRYS1nhyIKs",
+  "color": "#00FFFF",
+  "verify": "hub-961e64b3"
 }
